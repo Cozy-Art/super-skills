@@ -6,17 +6,17 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 
-Corrections / additions vs research:
-- Dialogue `settings` uses `similarity` (default 0.75), not `similarity_boost` as in research example 6; `similarity_boost` is the TTS voice_settings name — elevenlabs.io/docs/api-reference/text-to-dialogue/convert.md + changelog 2026-09-28
-- New `audio_effects` object on TTS + Dialogue (filter_preset_id, distance 0–1, environment_id, send_level 0–1 default 1, background_noise_id, pan −1..1); stereo effects rejected (400) with pcm/ulaw/alaw; catalog GET /v1/audio-effects/catalog; no cost change — absent from research — changelog 2026-10-12, text-to-dialogue/convert.md
+Corrections / additions:
+- Dialogue `settings` uses `similarity` (default 0.75), not `similarity_boost` as in earlier draft example 6; `similarity_boost` is the TTS voice_settings name — elevenlabs.io/docs/api-reference/text-to-dialogue/convert.md + changelog 2026-09-28
+- New `audio_effects` object on TTS + Dialogue (filter_preset_id, distance 0–1, environment_id, send_level 0–1 default 1, background_noise_id, pan −1..1); stereo effects rejected (400) with pcm/ulaw/alaw; catalog GET /v1/audio-effects/catalog; no cost change — absent from earlier drafts — changelog 2026-10-12, text-to-dialogue/convert.md
 - TTD WebSocket API reference still says model_id default `eleven_v3_conversational` / "must be a v3 model"; WebSocket guide says prefix `eleven_v3`/`eleven_v4`, v4 ≤10 voices, Turbo 1 voice — kept guide, told users to set model_id explicitly — elevenlabs.io/docs/api-reference/text-to-dialogue/ttd-websocket, .../websockets/tts-vs-ttd-websockets
 - WebSocket details added: 20 s keep_alive timeout, ~40 chars / 8 words buffer, voice_settings & dictionaries only in first message — .../websockets/realtime-tdd
 - Languages: "90+" on models/changelog, but v4 page FAQ lists 87 by name — noted both — elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4
 - `use_pvc_as_ivc` no longer deprecated; added to Text to Dialogue — changelog 2026-09-28
-- `enable_logging: false` disables request stitching (zero retention, enterprise only) — not in research — create speech API ref
+- `enable_logging: false` disables request stitching (zero retention, enterprise only) — not in earlier drafts — create speech API ref
 - Pricing added: API $0.08/1K chars (v4), $0.04/1K (Turbo); app uses same credits as other TTS models — elevenlabs.io/pricing/api
 - Dialogue capability page says "no limit to number of speakers" but API caps 10 unique voice_ids per request — used the API limit — text-to-dialogue/convert
 - Agents default TTS model changed to eleven_v4_turbo (2026-10-05); `preserve_voice_settings` for transfers — changelog

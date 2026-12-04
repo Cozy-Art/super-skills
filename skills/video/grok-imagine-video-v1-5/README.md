@@ -59,8 +59,8 @@ the model from <IMAGE_1> walks in from the back of the shot … they wear the
 shirt from <IMAGE_2> and black flared jeans
 ```
 
-⚠️ **The `@Image1` form does not exist on this model.** See the research corrections below — this was
-the single biggest error in the source material and would have shipped a non-functional skill.
+⚠️ **The `@Image1` form does not exist on this model.** See the corrections below — this was
+the single biggest error in the pre-verification draft and would have shipped a non-functional skill.
 
 **Index base is genuinely ambiguous in xAI's own docs.** Main examples are 1-indexed; the
 reference-audio subsection instructs `<IMAGE_0>` when audio is also passed, then uses `<IMAGE_1>` in its
@@ -73,28 +73,28 @@ Across the catalogue: `@Image1` (veo-v3, seedance-v2), `@Image 1` spaced (seedan
 
 ---
 
-## Research corrections
+## Corrections
 
-The upstream research draft was **the weakest of this set.** Its prompt-craft guidance
+The pre-verification draft's prompt-craft guidance
 is largely sourced to YouTube videos and a third-party fan site (`grokimagineai.net`), and its single
 most important technical claim is fabricated.
 
 ### 🔴 The `@` reference syntax does not exist
 
-The file states references are tagged *"inline using the `@` symbol."* xAI uses **angle-bracket
+The draft states references are tagged *"inline using the `@` symbol."* xAI uses **angle-bracket
 tokens** — `<IMAGE_1>`, `<IMAGE_2>` — in its own showcase prompt. There is **no `@` anywhere in xAI's
-video documentation.** The claim traces to two YouTube citations in the file's own reference list.
+video documentation.** The claim traces to two YouTube citations in the draft's own reference list.
 
 A skill built on the `@` form would have produced prompts where every reference was silently read as
 ordinary text.
 
 ### Other corrections
 
-| Research file claimed | Actual |
+| Commonly claimed | Actual |
 |---|---|
 | Default resolution 720p ("typical for final output") | **`480p`** — *"Standard definition, faster processing (default)"* |
 | Default duration "5–6 seconds depending on interface" | **8 seconds** |
-| Extension uses the 1–15 generation range | **Its own range: 2–10, default 6.** Absent from the file entirely |
+| Extension uses the 1–15 generation range | **Its own range: 2–10, default 6.** Absent from the draft entirely |
 | "Up to 7 tagged references" | **No numeric cap in the REST schema.** Vendor examples show 3. The 7 comes from YouTube |
 | "Video 1.5 added explicit frame selection for extensions" | **Unsupported.** Extension continues from the last frame; no such field exists |
 | Video Edit "hard-caps output at 8.7s and 720p regardless of the source clip" | **Inherit-then-cap.** Edit *retains* the source's duration (capped at 8.7s) and *matches* its resolution (capped at 720p). A 4s input yields 4s |

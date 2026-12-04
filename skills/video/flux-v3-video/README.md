@@ -6,25 +6,25 @@ Human-facing build notes.
 
 ---
 
-## Research corrections
+## Corrections
 
-The upstream research draft for this skill was built on a **false premise** and required heavy
+The pre-verification draft for this skill was built on a **false premise** and required heavy
 correction. It states BFL's API spec is "still finalizing" and marks most parameters "Provisional."
 BFL had in fact shipped full first-party docs and an OpenAPI schema; the release note is dated
-**4 August 2026**. Because the author assumed no spec existed, the parameter table was reconstructed
+**4 August 2026**. Because the draft assumed no spec existed, the parameter table was reconstructed
 from early third-party schemas and is wrong in nearly every row.
 
-| Research file claimed | Actual (BFL OpenAPI) |
+| Commonly claimed | Actual (BFL OpenAPI) |
 |---|---|
 | `images_list` parameter for image-to-video | **No such parameter.** The field is `keyframes` |
-| `aspect_ratio` default `1:1`; enum includes `2:3`, `3:2` | Default `auto`. `2:3`/`3:2` don't exist; `2:1` was missing from the file |
+| `aspect_ratio` default `1:1`; enum includes `2:3`, `3:2` | Default `auto`. `2:3`/`3:2` don't exist; `2:1` was missing from the draft |
 | `resolution` `480p`/`720p`/`1080p`, default `720p` | `hd` \| `fhd`, default `hd`. The 480/720/1080 enum is invented |
 | `resolution` (image) `1k`/`2k`/`4k`, default `2k` | **No FLUX 3 image endpoint exists.** Only `/v1/flux-3-video` |
 | `duration` ~4–10s, default 5s | Integer 5–20 or `"auto"` (default). Minimum is 5; no 5s default |
 | "Up to 10 reference images for character consistency — **Confirmed**" | FLUX.2 image-editing behaviour misapplied. `keyframes` are timeline frames, not identity references |
 | "No official deprecations announced by BFL" | False — deprecations documented effective 31 Oct 2025 |
 
-**Omitted from the research entirely:** `safety_tolerance`, `draft`, `draft_cache`, `version`, and the
+**Omitted from the draft entirely:** `safety_tolerance`, `draft`, `draft_cache`, `version`, and the
 whole **draft → draft_enhance** workflow, which is a first-class feature.
 
 **Marked "Confirmed" without support:** "open-weight FLUX 3 Dev planned later in 2026." Not confirmed
@@ -33,7 +33,7 @@ anywhere; BFL's Hugging Face path offers FLUX.2 `[klein]`/`[dev]` only.
 **Unsourced throughout:** the "Self-Flow unified multimodal" architecture name, "FLUX 3 Action
 (robotics)" as a product, and the entire §7 version-delta table. All dropped.
 
-**What the research got right:** its prompting advice. Audio as its own layer, shot terms over thematic
+**What the draft got right:** its prompting advice. Audio as its own layer, shot terms over thematic
 terms, describing only the delta for image-continuation, and preservation clauses all match BFL's audio
 guide well and were carried through largely intact.
 

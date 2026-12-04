@@ -10,7 +10,7 @@ Marble Developer API v2 beta · base path `/api/v2` · tasks are `POST /api/v2/t
 
 | Surface | Status (Oct 2026) | Notes |
 |---|---|---|
-| Atlas partner system | Early access, select partners (request form) | Camera-controlled video from 1–6 images, "up to 1 minute of video at 1440p"; reconstruction from "one to dozens" of images (research examples use 100+); outputs incl. point clouds and 3D Gaussian splats. **No public request schema.** |
+| Atlas partner system | Early access, select partners (request form) | Camera-controlled video from 1–6 images, "up to 1 minute of video at 1440p"; reconstruction from "one to dozens" of images (launch-page examples use 100+); outputs incl. point clouds and 3D Gaussian splats. **No public request schema.** |
 | Marble Developer API v2 beta | Account-dependent beta | The six tasks below. |
 | World API v1 / Marble 1.x | Public | `POST /v1/worlds/generate`, `world_prompt` objects, `marble-1.x` IDs. Different contract — see migration. |
 
@@ -59,7 +59,7 @@ Outputs: posed RGB, linear-depth EXR in world units (half-float), confidence PNG
 | `enhancePrompt` | — | bool | `true` |
 | `returnDepth` | — | bool | `false`; rejected when all camera origins are identical. |
 | `model` | — | string | Unset = routed by context/target counts. Pin only after evaluating a checkpoint. |
-| `modelParameters.seed` | — | integer | Default not published *(research's "42" unverified)*. |
+| `modelParameters.seed` | — | integer | Default not published *(the widely repeated "42" is unverified)*. |
 | `modelParameters.numSteps` | — | integer | Omit to use the model's recipe; "the current distilled models use eight denoising steps with guidance baked into their weights." |
 | `base64Outputs` | — | bool | `false` |
 
@@ -90,7 +90,7 @@ Requires task access; "not part of the default external beta surface yet."
 | `prompt` | — | string / null | Enhancement on: an edit instruction. Off: a caption of the whole finished scene. Empty prompts tend to restore masked objects. |
 | `enhancePrompt` | — | bool | `true`; result returned as `promptUsed`. |
 | `returnDepth` | — | bool | `false`; needs 2+ targets, distinct centres. |
-| `modelParameters` | — | object | Properties not published *(research's seed 42 / numSteps 50 unverified)*. |
+| `modelParameters` | — | object | Properties not published *(widely repeated seed 42 / numSteps 50 unverified)*. |
 | mask | ✅ | 8-bit grayscale PNG, same pixel grid | Keep = 255 (reference wording: "1 is kept"), fill = 0, gray = soft transition. RGB/RGBA rejected even if gray-looking. |
 
 ## `splats2Mesh`

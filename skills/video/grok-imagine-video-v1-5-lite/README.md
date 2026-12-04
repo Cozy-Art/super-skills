@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 Base structure from the `video/grok-imagine-video-v1-5` skill (upsampler framing, positive-description
 stance, no-seed discipline), reduced to Lite's two modes and re-verified rather than inherited.
@@ -33,7 +33,7 @@ Drift in the base `grok-imagine-video-v1-5` skill found while verifying (not cha
 
 Unverified (marked in skill or kept as plausible):
 - REST field name for audio on/off (`generate_audio` per SDK usage; not in the reviewed REST schema).
-- Wrapper IDs for Vercel AI Gateway (`spacexai/…`), OpenRouter (`x-ai/…`) and Runware (`xai:grok-imagine@video-1.5-lite`, 6 s default, 64,000-char prompt cap) — from research, not re-fetched.
+- Wrapper IDs for Vercel AI Gateway (`spacexai/…`), OpenRouter (`x-ai/…`) and Runware (`xai:grok-imagine@video-1.5-lite`, 6 s default, 64,000-char prompt cap) — from secondary sources; unverified, not re-fetched.
 - Whether in-prompt negation and audio/text exclusions ("no subtitles") work — community practice only.
 - Whether broad timecodes are honoured on Lite.
 - Exact launch date (xAI overview "Last updated: October 8, 2026"; no xAI announcement found).

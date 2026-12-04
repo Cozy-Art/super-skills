@@ -26,41 +26,41 @@ Compare across the catalogue: `@Image1` (veo-v3, seedance-v2), `@Image 1` *with 
 
 ---
 
-## Research corrections
+## Corrections
 
-Research file: `MiniMax H3-prompt guide-aug11.md`. **A strong file** — its
+The pre-verification draft's
 load-bearing claims survive contact with MiniMax's API reference, OpenAPI schema, Hugging Face model
 card and two official prompt-writing guides.
 
-Its weakness is sourcing hygiene rather than accuracy: it credits `hailuo3.me`, `jxp.com` and an X post
-for the reference-label and dialogue-tag syntax, which MiniMax publishes itself. The conclusions were
-right; the citations made them look riskier than they were and were replaced with primary sources.
+Earlier drafts cited `hailuo3.me`, `jxp.com` and an X post
+for the reference-label and dialogue-tag syntax, which MiniMax publishes itself; replaced with MiniMax's
+own docs as primary sources.
 
 **Corrections applied:**
 
-| Research file claimed | Actual |
+| Commonly claimed | Actual |
 |---|---|
 | `resolution` default `2K`; 768P "in closed beta on the direct API" | **Inverted.** `resolution` is required with **no default**, no beta gating. 768P is the base model's native output (*"the shorter side is set to 768 pixels by default"*); 2K comes from a separate H3-Regenerate-2K module |
 | `duration` default 5 | **Required, no default.** 5 is merely what MiniMax's examples pass |
-| Four generation modes | **Five.** The file omits **last-frame-only** (`text` + 1 image, `role=last_frame`) |
+| Four generation modes | **Five.** The draft omits **last-frame-only** (`text` + 1 image, `role=last_frame`) |
 | — *(not mentioned)* | **i2v and r2v are mutually exclusive.** `first_frame`/`last_frame` cannot mix with any `reference_*` role. Will cause 400s if taught otherwise |
 | "released with open weights as a 33B model on Hugging Face" | True but materially incomplete — see below |
 | "2K (1440px short edge)" | Not stated first-party. Only the 768px default short side is published |
 | Per-second pricing only | **Input material is billed separately** — images past the first five at $0.04 each, video by input duration, Context-IR as tokens |
 
-**Open weights are narrower than the file implies.** Released under the MiniMax H3 Community License
+**Open weights are narrower than the draft implied.** Released under the MiniMax H3 Community License
 (`license: other`, not Apache/MIT), with a **separate application required for USA / EU / UK / South
 Korea**. Only **H3-Base** is open — H3-Context-IR and H3-Regenerate-2K are not. Since Context-IR
 produces the structured prompt and Regenerate-2K produces 2K output, self-hosting the base model gives
 you the generator without either end of the pipeline.
 
 **Unverifiable and load-bearing — dropped:** *"extendable to ~30s via a separate Extend tool."* Appears
-twice in the file including the spec table. **No Extend endpoint exists** in the API surface (create /
+twice in the draft including the spec table. **No Extend endpoint exists** in the API surface (create /
 context-IR / regeneration / query / list / delete) and it is absent from the model card. Possibly a
 Hailuo app feature. A skill promising 30s output would be wrong, so the 15s ceiling is stated plainly
 and longer sequences route to `seedance-v2-5`.
 
-**Also flagged:** the file's `<Video 1> attribute_transfer for camera movement only` example teaches the
+**Also flagged:** the draft's `<Video 1> attribute_transfer for camera movement only` example teaches the
 marker slightly wrong. `attribute_transfer` is real, but MiniMax defines it as characteristics
 transferred *to a different identifiable target subject*. Camera-only guidance is `weak_reference`.
 Corrected in `best-practices.md` and `continuity-and-references.md`.
@@ -112,7 +112,7 @@ MiniMax states the distinction directly: *"`<Subject N>` identifies the referenc
 kling-v3 trap resolved *correctly by the vendor* rather than needing untangling — worth noting as the
 positive example when documenting the pattern elsewhere.
 
-Two further tags the research file missed and that are documented in the skill: `<scenetrans>`
+Two further tags the pre-verification draft missed and that are documented in the skill: `<scenetrans>`
 (dialogue crossing a cut) and `<cutoff>` (speech truncated by video end).
 
 **No negative-prompt parameter.** None exists, and unlike FLUX 3, in-prompt negation is

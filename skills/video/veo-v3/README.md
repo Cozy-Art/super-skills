@@ -22,7 +22,7 @@ Compare across the catalogue, where `numbered` alone covers five incompatible li
 
 ---
 
-## Research corrections
+## Corrections
 
 **The reference-token convention was wrong, and it was live.** This skill previously declared numbered
 tokens with the comment "Veo binds up to 3 reference images, addressed positionally (@Image1,
@@ -65,7 +65,7 @@ that settings never appear in prompt text.
 
 1. **Two-day storage on extension chains** is documented but the reset-on-reference behaviour is worth
    testing before relying on it for a long sequence built over several days.
-2. **4K is listed as Veo 3.1 Preview only** in the source research. Whether that gating still applies
+2. **4K is listed as Veo 3.1 Preview only** in the pre-verification draft. Whether that gating still applies
    was not re-verified in this pass.
 3. **Pricing is not in the model docs** and moves independently on the Vertex AI pricing page, so it is
    deliberately absent rather than captured as a stale number.

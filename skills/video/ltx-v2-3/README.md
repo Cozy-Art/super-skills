@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 
 Corrections:
@@ -18,7 +18,7 @@ Corrections:
 - Extend: added `mode` (end/start, default end), input ≥ 73 frames, 16:9/9:16 only, ≤ 100 MB; `duration` 2–20 s, `context` 1–20 s, 505-frame cap confirmed — https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-extend, https://docs.ltx.io/input-formats
 - Retake: added resolution limited to 1920x1080/1080x1920, input ≥ 73 frames, mode enum replace_audio / replace_video / replace_audio_and_video — https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-retake
 - Audio-to-video was mentioned but not specified → added full schema: audio_uri required, image_uri/prompt one-of, fps, last_frame_uri, camera_motion (added 19 Aug 2026); max audio 20 s @720p/1080p, 10 s @1440p/4K on ltx-2-3-pro — https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-audio-to-video
-- Input size limits: video/audio HTTPS 32 MB, data URI 15 MB, cloud 200 MB (research said cloud 100 MB for all) — https://docs.ltx.io/input-formats
+- Input size limits: video/audio HTTPS 32 MB, data URI 15 MB, cloud 200 MB (the pre-verification draft said cloud 100 MB for all) — https://docs.ltx.io/input-formats
 - Prompt enhancement "some hosted surfaces provide it" → official guide: enhancer applies only to local open-source paths, not direct API requests — https://docs.ltx.io/api-documentation/implementation-guides/prompting-guide
 - Prompt length "under ~200 words" → official API guide gives no word cap ("match length to complexity"), 4–8 sentences; 5,000-char field limit confirmed — same source
 - stg_blocks example "[^29]" (citation artifact) → `[28]` — https://docs.ltx.io/open-source-model/integration-tools/pytorch-api
@@ -28,9 +28,9 @@ Corrections:
 
 Unverified (marked in skill or kept as plausible):
 - Leonardo, Runware, MachGen field names/grids (marked "unverified — confirm on your platform").
-- Official ComfyUI two-stage template specifics (960×544 → x2, 8+3 steps) and default local negative prompt text — from research, not re-fetched.
+- Official ComfyUI two-stage template specifics (960×544 → x2, 8+3 steps) and default local negative prompt text — from secondary sources; unverified, not re-fetched.
 - Result URL expiry on V2 (not documented; skill says download immediately).
-- LTX-2 → 2.3 LoRA incompatibility (stated on ltx.io model page per research + community guide; not re-fetched).
+- LTX-2 → 2.3 LoRA incompatibility (stated on ltx.io model page per secondary sources + community guide; not re-fetched).
 
 ---
 

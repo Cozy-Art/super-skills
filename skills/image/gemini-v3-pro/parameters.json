@@ -164,7 +164,7 @@
       "daily_images": "Highest limits",
       "context": "1M+ tokens"
     },
-    "note": "Gemini-app plan figures are from the original research and change often (unverified — confirm on your platform)."
+    "note": "Gemini-app plan figures are from secondary sources and change often (unverified — confirm on your platform)."
   },
   "limitations": {
     "character_consistency": "Not 100% reliable across many generations - use multi-turn chat",

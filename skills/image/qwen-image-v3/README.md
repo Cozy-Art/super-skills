@@ -4,7 +4,7 @@ Human-facing build notes.
 
 **Built:** 2026-08-11 · **Skill version:** 1.0 · **Model:** Qwen-Image-3.0 (Alibaba), released 21 July 2026
 
-> ⚠️ **PROVISIONAL — flagged for re-research.** A follow-up research pass is scheduled on this
+> ⚠️ **PROVISIONAL — flagged for re-verification.** A follow-up verification pass is scheduled on this
 > model. This build is corrected against Alibaba's real API surface, but several widely-quoted
 > capability figures could not be confirmed and are deliberately absent. The "Unverified" section below
 > is the concrete diff for that follow-up to work against.
@@ -52,9 +52,9 @@ produced a wrong answer that read as well-sourced.
 
 ---
 
-## Research corrections
+## Corrections
 
-The upstream research draft for this skill was **the weakest of the set**, and the failure is
+The pre-verification draft's failure is
 systematic rather than incidental: **its entire parameter table describes Runware's API, not
 Alibaba's.**
 
@@ -90,14 +90,14 @@ models — cited to Segmind, fal and CivitAI. The "recommended combination" is u
 | Default size 1024×1024 | **No default.** *"If not specified, the model automatically recommends a resolution based on the prompt"* |
 | Seed: "any integer" | **0 – 2,147,483,647** |
 | File formats "not explicitly documented for 3.0" | **Documented: PNG output**, URL valid 24 h. Input: JPG, JPEG, PNG, BMP, TIFF, WEBP, GIF; 384–2048 px per side, ≤10 MB |
-| `prompt_extend` "true/false, varies by platform" | **Defaults to `true`**, and Alibaba recommends it. Load-bearing — the file's whole reproducibility section depends on knowing this |
+| `prompt_extend` "true/false, varies by platform" | **Defaults to `true`**, and Alibaba recommends it. Load-bearing — the draft's whole reproducibility section depends on knowing this |
 
-### 🔴 The hard constraint the file missed entirely
+### 🔴 The hard constraint the draft missed entirely
 
 > *"Only one text object is allowed. Omitting it or providing multiple text objects will result in an
 > error."*
 
-**Exactly one prose field per call, named `text`.** The `LAYOUT:/HEADER:/COLUMN:` brief in the research
+**Exactly one prose field per call, named `text`.** The `LAYOUT:/HEADER:/COLUMN:` brief in the pre-verification
 draft's example #7 is a writing convention *inside* that one string — the draft presents it as though
 it were structure. It is not, and an integration that tried to emit separate text objects per section
 would error.
@@ -113,7 +113,7 @@ This is also why no structured output format is defined: one prose field, hard-e
 
 ---
 
-## Unverified — the diff for re-research
+## Unverified — the diff for re-verification
 
 **The headline number could not be confirmed.** The **~4,500 token** prompt limit (and the "~1,000 for
 2.0" comparison) appears **nowhere in Alibaba Cloud Model Studio's API reference** — the only
@@ -122,7 +122,7 @@ parties*; the draft's own citation is `qwe.edu.pl`, a tutorial site.
 
 `qwen.ai/blog?id=qwen-image-3` returns a JavaScript shell with no article text, and
 `qwenlm.github.io/blog/qwen-image-3/` returns empty. **Opening the Qwen blog post in a real browser is
-the single highest-value action for the re-research pass** — it likely resolves the token limit and the
+the single highest-value action for the re-verification pass** — it likely resolves the token limit and the
 capability figures below in one go.
 
 **Also unconfirmed, all launch-marketing-relayed:**
@@ -225,10 +225,10 @@ improved text and layout work specifically.
 ## Open questions
 
 1. **The Qwen blog post** — JS-rendered and unretrievable here. Highest-value action for the
-   re-research pass; likely resolves the token limit and every capability figure at once.
+   re-verification pass; likely resolves the token limit and every capability figure at once.
 2. **Does the 4,500-token limit exist at all?** Unconfirmed in either direction.
 3. **Has anything shipped since?** Open weights, a technical report, or a model card would change this
-   skill's provisional status materially. Worth checking the Qwen HF org at re-research time.
+   skill's provisional status materially. Worth checking the Qwen HF org at re-verification time.
 4. **Is the double-quote convention actually vendor-documented anywhere** for 3.0? Only found on a
    third-party platform.
 5. **Does `seed` reproduce reliably with `prompt_extend: false`?** Assumed, not tested. The whole

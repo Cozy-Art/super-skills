@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 First-party sources: https://www.worldlabs.ai/blog/atlas (launch) · https://atlas-beta.worldlabs.ai/docs (beta guides + API reference) · https://docs.worldlabs.ai/api (World API v1). Note the beta docs live on `atlas-beta.worldlabs.ai`, not `docs.worldlabs.ai`; the latter documents only Marble 1.x and mentions neither Atlas nor Marble 2.
 
