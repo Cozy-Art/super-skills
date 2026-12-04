@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 Dedicated Drama 3 skill (frontmatter name `drama-3-prompts`). The general Fish Audio skill (`fish-audio-v2`, name `fish-audio-prompts`) still covers S2.1-Pro, Voice Design and S1 migration; hosted-API facts here (model header and silent fallback, MessagePack references, field ranges, pricing-page status, concurrency) are kept consistent with it.
 
@@ -15,7 +15,7 @@ Dedicated Drama 3 skill (frontmatter name `drama-3-prompts`). The general Fish A
 - Revision/infilling presented as generally usable "at the model level" with `speaker` on references → the hosted `/v1/tts` schema has **no** history, edit, infill, `seed`, `top_k`, `single_chunk` or reference-`speaker` field; ReferenceAudio is `audio` + `text` only, multi-speaker zero-shot is a 2-D `references` array → https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech
 - Revision mechanism → SGLang-Omni path: "editing as continuation" with `previous_takes` (model card example: `by noon` → `by five` with earlier takes in context); vLLM-Omni: `previous_takes` and long-text chunking "not exposed through the speech API yet" → https://huggingface.co/fishaudio/drama-3, https://recipes.vllm.ai/fishaudio/drama-3
 - Revision notes → technical report: earlier takes stay in context as audio, the note arrives relative to a prior take (e.g. "[softer and warmer versus previous]") → https://arxiv.org/html/2610.18010
-- Long-form limits → research omitted the hard total cap: 10,240 frames minus prompt length; 1,024 frames per pass default; `0` → 600 / 2,048 → https://speech.fish.audio/inference/
+- Long-form limits → earlier drafts omitted the hard total cap: 10,240 frames minus prompt length; 1,024 frames per pass default; `0` → 600 / 2,048 → https://speech.fish.audio/inference/
 - Chunker constants confirmed and extended: `DRAMA3_CHUNK_BYTES` 300 (threshold), `DRAMA3_CHUNK_MAX_SPEAKERS` 3, `DRAMA3_HISTORY_RECENT_TURNS` 1, untagged text = speaker 0, raw-character fallback split → https://github.com/fishaudio/fish-speech/blob/main/fish_speech/models/text2semantic/fish_omni/chunking.py
 - Reference-to-speaker mapping on Fish Speech → client `--reference_speaker` (0–15) "written as a `<|speaker:N|>` prefix"; `--single_chunk` spelled with underscore; temperature/top-p resolve to 0.7 when unset, top-k 30 → https://speech.fish.audio/inference/
 - ComfyUI → node exposes up to **5** voice slots; one voice is passed as `reference_id` with no labels; two or more need `@Voice1…`, every connected voice must appear or the node errors; requires ComfyUI ≥ 0.39.3 → https://docs.comfy.org/tutorials/partner-nodes/fishaudio/drama-3

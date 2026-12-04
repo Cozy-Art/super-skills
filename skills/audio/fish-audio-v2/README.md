@@ -6,23 +6,23 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 - **Slug:** fish-audio-prompts (platform-general: covers s2.1-pro, s2.1-pro-free, drama-3, s2-pro, legacy s1, voice-design-1)
 - **Model:** Fish Audio TTS — S2.1-Pro (`s2.1-pro`) as production default; Drama 3 (`drama-3`, released Oct 13, 2026) for directed performance
 
-## Corrections to the research
-- Research omits Drama 3 entirely → `drama-3` is a valid `model` header value (released Oct 13, 2026), adds scoped tags `<whisper> <emphasis> <soft> <fast> <slow> <stress> <forceful>`, experimental language tags (`<french>…</french>`), phoneme tags `<|phoneme_start|>…<|phoneme_end|>` → https://docs.fish.audio/features/text-to-speech/drama-3.md, https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech
+## Corrections
+- Earlier drafts omitted Drama 3 entirely → `drama-3` is a valid `model` header value (released Oct 13, 2026), adds scoped tags `<whisper> <emphasis> <soft> <fast> <slow> <stress> <forceful>`, experimental language tags (`<french>…</french>`), phoneme tags `<|phoneme_start|>…<|phoneme_end|>` → https://docs.fish.audio/features/text-to-speech/drama-3.md, https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech
 - Missing/unrecognized `model` header → silently falls back to `s2.1-pro` (no error); JS SDK defaults to `s1`, Python SDK to `s2-pro` → https://docs.fish.audio/features/text-to-speech
 - `opus_bitrate` values are in **bps** (-1000, 24000, 32000, 48000, 64000), not kbps; schema default -1000 vs prose "32 kbps default" (flagged) → TTS API reference
-- `latency: low` is in the main schema enum (research said "some schemas") → TTS API reference
+- `latency: low` is in the main schema enum (earlier drafts said "some schemas") → TTS API reference
 - `repetition_penalty` has **no effect on S2.1-Pro**; `normalize_loudness` defaults true and has no effect on s1 → https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1.md
-- Research missed fields `language`, `features` (`quality-guard`), `pronunciation_dictionary` (≤3, inline ≤5000 items, unresolvable refs dropped silently); `early_stop_threshold` range 0–1 → TTS API reference
+- Earlier drafts missed fields `language`, `features` (`quality-guard`), `pronunciation_dictionary` (≤3, inline ≤5000 items, unresolvable refs dropped silently); `early_stop_threshold` range 0–1 → TTS API reference
 - Inline `references` items require both `audio` and `text` (transcript); zero-shot multi-speaker uses a 2-D array → TTS API reference
 - Official pause cues are `[break]` and `[long-break]`; official sound tags include `[sighing]`, `[clear throat]`, `[panting]` etc. (49 listed emotions) → https://docs.fish.audio/developer-guide/core-features/emotions
-- Languages: S2.1-Pro is 83 (research "80+") → https://docs.fish.audio/developer-guide/models-pricing/models-overview
-- Cloning guidance: ≥10 s, ideally 2–3 clips of 15–20 s, 30–60 s if robotic (research said 10–30 s); up to 20 voice files per model; `POST /model` requires `type: tts`, `title`, `train_mode: fast`, `voices` → https://docs.fish.audio/developer-guide/best-practices/voice-cloning.md, https://docs.fish.audio/api-reference/endpoint/model/create-model.md
-- Research omits Voice Design: `POST /v1/voice-design`, header `model: voice-design-1`, `instruction` 1–2000 chars, `n` 1–4 (default 2), $0.01/request → https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design.md
+- Languages: S2.1-Pro is 83 (widely repeated: "80+") → https://docs.fish.audio/developer-guide/models-pricing/models-overview
+- Cloning guidance: ≥10 s, ideally 2–3 clips of 15–20 s, 30–60 s if robotic (earlier drafts said 10–30 s); up to 20 voice files per model; `POST /model` requires `type: tts`, `title`, `train_mode: fast`, `voices` → https://docs.fish.audio/developer-guide/best-practices/voice-cloning.md, https://docs.fish.audio/api-reference/endpoint/model/create-model.md
+- Earlier drafts omitted Voice Design: `POST /v1/voice-design`, header `model: voice-design-1`, `instruction` 1–2000 chars, `n` 1–4 (default 2), $0.01/request → https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design.md
 - Pricing: $15 / M UTF-8 bytes for s2.1-pro, s2-pro, s1; s2.1-pro-free $0; concurrency 5/15/50 by prepaid tier, 429 without Retry-After → https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md
 - Note: Fish's own real-time streaming doc still uses S1 `(emotion)` parentheses in example code — skill uses brackets for S2 family.
 

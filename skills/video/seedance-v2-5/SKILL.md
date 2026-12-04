@@ -1,17 +1,33 @@
 ---
 name: seedance-2-5-prompts
-description: Generate optimized prompts for ByteDance's Seedance 2.5 — a multimodal video model that generates up to 30 seconds in a single pass with native synchronized audio in 10+ languages, accepts up to 50 reference assets, and supports 3D clay-model camera control, storyboard and keyframe reference, timestamp-scoped editing, and forward or backward extension. Use this skill whenever a user mentions Seedance 2.5, Dreamina, Jimeng, or wants a prompt for reference-to-video, storyboard-driven generation, video editing, video extension, or seamless video transition on this model. Also trigger for many simultaneous character references, previz blocking from a clay render, or integer-second timestamp control. Always use this skill instead of guessing at Seedance 2.5 prompt structure — its tasks split into locked and unlocked categories that constrain aspect ratio and duration, several task types require literal trigger words in the prompt text, and its negative-control support is narrowly scoped in non-obvious ways.
+description: Generate optimized prompts for ByteDance's Seedance 2.5 family — Seedance 2.5 (dreamina-seedance-2-5-260628, up to native 4K with a 480p Draft-to-final workflow) and Seedance 2.5 Flash (dreamina-seedance-2-5-flash-261115, faster and cheaper, 480p/720p) — multimodal video models that generate 4–30 seconds in one pass with native synchronized audio, take image, video and audio references (up to 30/10/10 on 2.5, 10/5/5 on Flash), and support storyboard and keyframe reference, 3D clay-model camera previz, timestamp-scoped editing, and forward or backward extension. Use whenever a user mentions Seedance 2.5, Seedance 2.5 Flash, Seedance 4K, Dreamina Seedance, Jimeng, or wants reference-to-video, storyboard-driven generation, video editing, extension, seamless transitions, or a cheap Flash/Draft preview before a 1080p/4K final. Do not guess Seedance 2.5 syntax — locked tasks constrain ratio and duration, edits need trigger words, Draft finals reject resent inputs.
 ---
 
 # Seedance 2.5 Prompt Generator
 
-Generate optimized prompts for ByteDance's Seedance 2.5 — a multimodal video model built for
-production workflows rather than single impressive clips. Up to **30 seconds in a single pass**, up to
-**50 reference assets** per request, native audio in 10+ languages, and editing and extension controls
-that hold audio-visual continuity across joins.
+Generate optimized prompts for ByteDance's Seedance 2.5 family — multimodal video models built for
+production workflows rather than single impressive clips. Up to **30 seconds in a single pass**, image,
+video and audio references in one request, native stereo audio, and editing and extension controls that
+hold audio-visual continuity across joins.
 
 Its distinctive capabilities are **reference breadth** (many subjects bound at once, from images,
-video and audio) and **previz control** (a 3D clay-model pass can supply an entire camera performance).
+video and audio), **previz control** (a 3D clay-model pass can supply an entire camera performance),
+and — on the full model — a **480p Draft → 1080p/4K final** loop that keeps the approved take.
+
+## Which model?
+
+| | **Seedance 2.5** | **Seedance 2.5 Flash** |
+|---|---|---|
+| Model ID | `dreamina-seedance-2-5-260628` | `dreamina-seedance-2-5-flash-261115` |
+| Resolution | 480p · 720p · 1080p (10-bit) · 4K (10-bit) | 480p · 720p |
+| References (image / video / audio) | 30 / 10 / 10 (max 50) | 10 / 5 / 5 (max 20) |
+| Draft mode | ✓ (480p draft → 1080p/4K final) | ✗ |
+| Duration · audio · edit · extend · first/last frame · mov | ✓ | ✓ |
+| Use for | Finals, crowded reference sets, 4K delivery | Fast, cheap iteration; 720p deliverables |
+
+**The prompt language is identical.** Flash is a tier, not a different grammar — write the same prompt,
+change the model and the settings line. Switching Flash → full regenerates the shot; only the full
+model's Draft workflow carries an approved take to 1080p/4K.
 
 **This skill produces prompt text, not API calls.** The output goes to a person, who pastes it into
 whatever tool they are generating with. Every result ships as two clearly separated pieces: the
@@ -69,6 +85,7 @@ the target explicitly.
 ## Reference Binding
 
 **Number references by upload order and bind each one explicitly in the text.** That is the whole rule.
+Caps: 30 images / 10 videos / 10 audio on 2.5, **10 / 5 / 5 on Flash**; videos and audio each total ≤30 s.
 
 > ByteDance: *"The numbering should correspond to the upload order of the assets, such as Image 1 /
 > Video 1 / Audio 1, and each asset should be explicitly bound in the text prompt."*
@@ -196,26 +213,30 @@ as independent keyframe images instead and open with `Use Images 1 to 7 in order
 Whatever surface the director is generating on, these are the controls beside the prompt field — never
 words inside it.
 
-- **Duration:** **4–30 seconds**, or let the model choose within that range. Editing inherits the
-  source clip's length
-- **Resolution:** **480p or 720p only.** Seedance 2.5 does **not** offer 1080p or 4K — Seedance 2.0
-  does. If a finishing-grade master is the requirement, that is a routing decision, not a settings one
-- **Aspect ratio:** `21:9` · `16:9` · `4:3` · `1:1` · `3:4` · `9:16`, or adaptive. Under adaptive, 2.5
-  can land on **any ratio between 0.4 and 2.5** by inheriting from the input assets — that flexibility
-  comes from the assets, not from the control. Locked tasks are always adaptive
-- **Audio:** on — native and synchronized
-- **Output format:** `mp4` or `mov`. **Use `mov` for editing and extension** — better colour,
-  brightness and audio-visual continuity across joins. 2.5 is the only Seedance that offers `mov`
+- **Model:** Flash for blocking and exploration; full 2.5 for finals, >10 images or >5 videos/audio, or
+  anything above 720p
+- **Duration:** **4–30 seconds**, or let the model choose (`-1`, the API default). Set it explicitly when
+  length matters. Editing inherits the source clip's length
+- **Resolution:** 480p · 720p (default) on both; **1080p and 4K on full 2.5 only** (10-bit H.265 —
+  some players can't open it). 4K has tight rate limits (15 requests/min, 1 at a time)
+- **Draft (full 2.5 only):** generate a **480p draft**, approve it, then finalize at **1080p or 4K** from
+  the Draft ID — the final reuses the draft's prompt and inputs. Draft IDs last 14 days
+- **Aspect ratio:** `21:9` · `16:9` · `4:3` · `1:1` · `3:4` · `9:16`, or adaptive (default). Under
+  adaptive, 2.5 can land on any ratio between 0.4 and 2.5 by inheriting from the input assets. Locked
+  tasks are always adaptive
+- **Audio:** on by default — native, synchronized, stereo
+- **Output format:** `mp4` (default) or `mov`. **Use `mov` for editing and extension** — better colour,
+  brightness and audio-visual continuity across joins
+- **Return last frame:** on, when the next shot should continue from this one
 - **Extension:** forward or backward from the source clip
-- **No draft mode.** Unlike some models there is no cheap preview tier; iterate at 480p instead
 
 ## Reference Files
 
-- **[parameters.md](parameters.md)** — Model ID, endpoint shape, the locked/unlocked parameter rules, `content.role`
-  values, the full asset-count recommendations, and what ByteDance does not publish.
+- **[parameters.md](parameters.md)** — Both model IDs, the 2.5 vs Flash vs 2.0 capability table, every request field and
+  default, the Draft-to-final workflow, locked/unlocked rules, input file limits, rate limits, and what ByteDance does not publish.
 
 - **[best-practices.md](best-practices.md)** — Structure, timestamp discipline, camera language, action and expression
-  description, storyboard and clay-model technique, negative control, and a mistakes/fixes table.
+  description, storyboard and clay-model technique, negative control, Flash/Draft iteration, and a mistakes/fixes table.
 
 - **[continuity-and-references.md](continuity-and-references.md)** — Reference binding in depth, multi-subject mapping, subject
   count and viewpoint guidance, 3D clay-model rendering, and editing and extension continuity.

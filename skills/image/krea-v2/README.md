@@ -19,20 +19,18 @@ schemas on all three endpoints. Nothing addresses a reference from prompt text.
 Every reference is a **separate attachment** — `image_style_references` (URL), `moodboards` (UUID),
 `styles` (UUID, trained LoRA) — each with a numeric strength, bound outside the prompt.
 
-This is absence in its purest form: not "undocumented," but structurally absent. The upstream research
-draft was essentially right about this but never stated it plainly enough to act on, so `SKILL.md` and
+This is absence in its purest form: not "undocumented," but structurally absent, so `SKILL.md` and
 `continuity-and-references.md` both lead with it.
 
 ---
 
-## Research corrections
+## Corrections
 
-The upstream research draft for this skill was **the most accurate of the image drafts**, but it
-missed a whole mode and two first-party conflicts.
+The pre-verification draft missed a whole mode and two first-party conflicts.
 
 ### 🔴 Missing mode — image-to-image
 
-The file states Krea 2 is text-to-image only and lists no editing mode.
+The pre-verification draft said Krea 2 is text-to-image only and listed no editing mode.
 
 **`krea-2/medium` and `krea-2/large` both accept `image_url`** — *"Optional source image for
 image-to-image generation. When provided, generation starts from this image instead of pure noise"* —
@@ -40,7 +38,7 @@ plus **`strength`** (0–1, default **0.99**, *"0 keeps the input image, 1 fully
 
 `krea-2/medium-turbo` does **not** have these fields.
 
-A whole capability absent from the research. The 0.99 default is also a trap worth flagging: it is very
+A whole capability absent from the pre-verification draft. The 0.99 default is also a trap worth flagging: it is very
 nearly a full replacement, which is why image-to-image on this model often feels like the source was
 ignored.
 
@@ -72,12 +70,12 @@ the schema.
 Same shape for moodboards: schema `0–1, default 0.23`; prose page *"between -0.5 and 1.5 … start around
 0.35."* Use the schema.
 
-Interestingly the research draft's "0.0–1.0 (shown as 20%–80% in UI)" was **closer to right than Krea's
+Interestingly the pre-verification draft's "0.0–1.0 (shown as 20%–80% in UI)" was **closer to right than Krea's
 own prose page** on this one.
 
 ### Sourcing problem
 
-The research draft's **entire parameter table** is cited to `developers.cloudflare.com/ai/models/krea/` —
+The pre-verification draft's **entire parameter table** is cited to `developers.cloudflare.com/ai/models/krea/` —
 **Cloudflare Workers AI, an aggregator**, not Krea. The values are mostly right, but first-party
 equivalents exist and now replace it.
 

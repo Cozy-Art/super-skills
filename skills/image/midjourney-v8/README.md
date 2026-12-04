@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 
 Corrections:
@@ -16,10 +16,10 @@ Corrections:
 - `--turbo` listed as a V8 speed option → Turbo incompatible with V8.1/V8.2 — docs.midjourney.com/docs/models
 - HD described loosely ("about 2K", no syntax) → explicit `--hd` / `--sd` params; HD = 2048px, SD = 1024px; HD ≈1.3 GPU-min vs SD 0.8; max aspect 14:1 SD / 4:1 HD; upscalers SD-only; Pan/Zoom/Vary Region downscale HD to SD — docs.midjourney.com/docs/models, Parameter List
 - Multi-prompts "not officially listed" → explicitly incompatible with V8.1/V8.2 — docs.midjourney.com/docs/models
-- Added `--exp` (missing from research) — listed as compatible with V8.1/8.2 in Version doc and in V8 alpha post
+- Added `--exp` (missing from the pre-verification draft) — listed as compatible with V8.1/8.2 in Version doc and in V8 alpha post
 - `--iw` "V8 range unverified" → Image Prompts doc lists V8.1: 0–3, default 1 — docs.midjourney.com Image Prompts article
 - Seed: added "V8 reruns ~99% identical" — docs.midjourney.com/docs/models
-- Video incompatibilities: research said "Omni Reference" → doc says Edit Model references, Style Reference and Image Prompts; added GPU cost table (bs4 SD 8 min / HD 26 min etc.) and HD = Fast only — https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video
+- Video incompatibilities: the pre-verification draft said "Omni Reference" → doc says Edit Model references, Style Reference and Image Prompts; added GPU cost table (bs4 SD 8 min / HD 26 min etc.) and HD = Fast only — https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video
 - Edit model: dated public test Aug 27, 2026; targeted edits change only selected pixels (Sept 24 update) — updates.midjourney.com/edit-model-for-v8/, /edit-updates-thumbnail-previews-and-more/
 - Moodboards incompatible with `--sw` and `--sv` (added) — Style Reference doc
 

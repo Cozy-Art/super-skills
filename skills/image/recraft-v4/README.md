@@ -6,11 +6,11 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 
 Corrections:
-- Image-to-image: research implied style_id/style refs usable alongside → style, style_id, style_match, negative_prompt, text_layout are V3-only on /images/imageToImage; strength is required with no default; model default recraftv4_1; accepts V3/V4/V4.1 raster or vector; Flash unsupported; upload limits PNG/JPG/WEBP/SVG <20 MB, ≤16 MP, sides 256–4096 px — https://www.recraft.ai/docs/api-reference/tools/image-to-image.md
+- Image-to-image: the pre-verification draft implied style_id/style refs usable alongside → style, style_id, style_match, negative_prompt, text_layout are V3-only on /images/imageToImage; strength is required with no default; model default recraftv4_1; accepts V3/V4/V4.1 raster or vector; Flash unsupported; upload limits PNG/JPG/WEBP/SVG <20 MB, ≤16 MP, sides 256–4096 px — https://www.recraft.ai/docs/api-reference/tools/image-to-image.md
 - Model list incomplete → added recraftv4_styles (+_pro), recraftv4_1_pro, recraftv4_1_utility (+_pro), `_raster` alias; default is recraftv4_styles when style refs are attached and no model given — https://www.recraft.ai/docs/api-reference/models/overview , /appendix
 - Pricing gaps → V4.1 $0.035 / Pro $0.21; V4 Styles $0.035 / vector $0.05 / Pro $0.10 / Pro vector $0.12; style references +$0.005/request; pricing page lists image-to-image only under V3 — https://www.recraft.ai/docs/api-reference/pricing
 - Temporary URL lifetime unspecified → ~24 hours — https://www.recraft.ai/docs/llms-full.txt
@@ -24,7 +24,7 @@ Unverified (marked in skill):
 - recraftv4_styles_vector exact id
 - Image-to-image price for V4 tiers
 - Using /imageToImage with recraftv4_pro at low strength as a 1K→2K composition-preserving handoff
-- V4.1 release month (May 2026, from research) — not stated in skill
+- V4.1 release month (May 2026, from secondary sources; unverified) — not stated in skill
 
 ---
 

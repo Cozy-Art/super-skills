@@ -1,7 +1,8 @@
 # Seedance 2.5 — Continuity and References
 
 Seedance 2.5 has the largest reference budget in the video catalogue — **50 assets** in one request:
-30 images, 10 videos, 10 audio clips. Using it well is mostly discipline.
+30 images, 10 videos, 10 audio clips. **Seedance 2.5 Flash allows 10 / 5 / 5 (20).** Videos and audio
+each total ≤30 s on both. Using it well is mostly discipline.
 
 ---
 
@@ -244,13 +245,13 @@ their identity from an image.
 
 ## When to route elsewhere
 
-- **1080p or 4K output** — **Seedance 2.5 tops out at 720p.** Seedance 2.0 offers 1080p and 4K. This
-  is the most likely reason to route away, and it is counter-intuitive
+- **Finishing resolution** — no longer a reason to route away: full 2.5 now outputs 1080p and native 4K
+  (10-bit). Flash stays at 480p/720p — finish on full 2.5, ideally via Draft
 - **Per-attribute reference control** — `minimax-h3` draws appearance from one asset and motion from
   another *within a single subject definition*, with explicit retention markers. Seedance scopes
   references by sentence instead
-- **Keyframe timing at specific seconds with a fast preview loop** — `flux-v3-video` has timed
-  keyframes and a draft/enhance workflow. Seedance has no draft mode
+- **Keyframe timing at specific seconds** — `flux-v3-video` has timed keyframes. (Seedance 2.5 now has
+  its own preview loop: Flash for blocking, Draft for a 480p take finalized at 1080p/4K)
 - **A lead's voice across a production** — a dedicated voice model with a real identity lock, laid
   against Seedance's picture
 

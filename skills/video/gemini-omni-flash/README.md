@@ -35,13 +35,12 @@ catalogue starts at 1: `@Image1` (veo-v3, seedance-v2), `@Image 1` (seedance-v2-
 
 ---
 
-## Research corrections
+## Corrections
 
-The upstream research draft was **materially the most accurate of this set** —
-the specs most prone to fabrication (context window, output envelope, parameter enums) are genuinely
-first-party here, and the file correctly declines to invent a prompt-length cap.
+The specs most prone to fabrication (context window, output envelope, parameter enums) are genuinely
+first-party here, and the pre-verification draft correctly declined to invent a prompt-length cap.
 
-| Research file claimed | Actual |
+| Commonly claimed | Actual |
 |---|---|
 | Watermarking: "invisible SynthID **+ C2PA** provenance metadata" | **C2PA is not documented.** Neither cited source mentions it; the API docs and model card reference SynthID only |
 | Input modalities: "Text, image, **audio (limited)**, video" | Model page lists **Text, Image, Video**. API docs: *"Uploading audio references is unsupported in the current version of the API."* The model card discusses audio at the architecture level, which is not API-available |
@@ -51,7 +50,7 @@ first-party here, and the file correctly declines to invent a prompt-length cap.
 | Google Flow 4/6/8/10s and 720p/1080p/4K tiers | Third-party. Google's model page states 3–10 s at 720p/24 fps, no tiering |
 | Veo 3.1 comparison table | Entirely third-party sourcing. Dropped |
 
-**Missing from the file entirely, and load-bearing:** the **regional restrictions**. Editing *uploaded*
+**Missing from the draft entirely, and load-bearing:** the **regional restrictions**. Editing *uploaded*
 videos is unavailable in the EEA, Switzerland and the UK (editing model-generated video is fine);
 uploading or editing images containing minors is blocked in the same regions; only English has been
 evaluated.

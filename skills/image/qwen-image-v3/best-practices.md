@@ -163,4 +163,4 @@ one request.
 
 **Provisional-model caution:** this is a limited preview with no published technical documentation
 beyond the API reference. Behaviour may change without notice. Do not build a production pipeline
-around observed quirks without re-testing; this skill is flagged for a follow-up research pass.
+around observed quirks without re-testing; this skill is flagged for a follow-up verification pass.

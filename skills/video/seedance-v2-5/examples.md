@@ -272,30 +272,28 @@ steady, rising slightly as she approaches.
 
 ---
 
-## Example 9 — Routing away
+## Example 9 — Flash blocking, Draft to 4K final
 
 **Project:** *Aurelia* · **Scenario:** finishing-grade master needed for broadcast
 
 **Notes field:**
 ```
-Seedance 2.5 is the right tool for this campaign's reference work — the
-bottle, the set and the talent bind cleanly across shots, and the editing
-and extension controls hold audio-visual continuity.
+Block the campaign shots on Seedance 2.5 Flash at 720p — same prompts,
+same reference bindings, about twice as fast and cheaper.
 
-But 2.5 tops out at 720p. It does NOT offer 1080p or 4K; Seedance 2.0 does.
-This is counter-intuitive, and consumer-surface marketing advertising 4K for
-2.5 does not describe the API model's output specification.
+For each approved shot, regenerate on full Seedance 2.5 with draft=true at
+480p. Approve the draft, then finalize it at 4k from its Draft ID. The final
+reuses the draft's prompt and references — don't resend them. Draft IDs last
+14 days; 4K is limited to 15 requests a minute, one at a time.
 
-For a finishing-grade master, either route to a model with a higher output
-ceiling, or treat Seedance 2.5 output as an offline/previz pass and conform
-at finishing resolution elsewhere. Do not plan a 4K delivery around this
-model.
+1080p/4K masters are 10-bit H.265: confirm the edit suite opens them.
 ```
 
 **Technique notes:**
-- Following the D5 precedent — `notes` is where honesty lives, including recommending a different
-  model where this one is the wrong choice
-- The resolution ceiling is the most likely reason to route away from this model and the least obvious
+- Flash → full is a new generation, so approve the *draft*, not the Flash take, as the shot of record
+- Draft is the only route that carries an approved take to finishing resolution
+- (v1.1 of this example recommended routing away for 4K; that was correct before ByteDance added
+  1080p/4K to the API)
 
 ---
 
@@ -311,5 +309,6 @@ model.
 | Exact opening, optionally exact ending | First / first-and-last frame | **Yes — ratio** |
 | One thing in an approved clip is wrong | Video editing + trigger word | **Yes — ratio + duration** |
 | Continue a clip either direction | Video extension + trigger word | **Yes — ratio** |
-| Need 1080p or 4K | **Route elsewhere** — 720p ceiling | — |
+| Fast, cheap blocking | Same task on **Flash** (480p/720p) | — |
+| Keep an approved take at 1080p/4K | Full 2.5 **Draft** → final | — |
 | Appearance and motion from different assets | **Route to `minimax-h3`** | — |

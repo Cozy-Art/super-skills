@@ -6,7 +6,7 @@ Human-facing build notes. Not loaded as part of the skill.
 
 ---
 
-## Research verification
+## Verification
 
 Corrections:
 - safety_tolerance range 0–4 → 0–7 (route/org sets max; 422 lists allowed) — docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3

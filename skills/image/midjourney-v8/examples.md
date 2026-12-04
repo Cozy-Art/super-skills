@@ -55,7 +55,7 @@ a single brushed titanium field watch standing upright on dark volcanic stone, e
 ```
 **Settings:** `V8.2 · 4:3 · Raw · stylize 40 · chaos 0 · HD 2K (≈1.3 GPU-min) · --no list`
 
-**Technique:** low stylize + Raw for geometry. The research's `--q 4` was removed — Quality is incompatible with V8.1/8.2; `--hd` gives native 2K instead. Draft this in SD, add `--hd` only on the approved prompt.
+**Technique:** low stylize + Raw for geometry. The widely repeated `--q 4` was removed — Quality is incompatible with V8.1/8.2; `--hd` gives native 2K instead. Draft this in SD, add `--hd` only on the approved prompt.
 
 ---
 

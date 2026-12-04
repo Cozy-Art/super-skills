@@ -1,191 +1,120 @@
 # Meshy 7.1 — Parameters
 
-Base URL `https://api.meshy.ai` · header `Authorization: Bearer <API key>` · `Content-Type: application/json`.
-Every create call returns `{"result": "<task id>"}`. Poll `GET <endpoint>/:id`, list with `GET <endpoint>` (`page_num`, `page_size` ≤100, `sort_by: +created_at | -created_at`), or stream `GET <endpoint>/:id/stream` (SSE).
+*Verified against Meshy's API changelog and the v2 migration guide, December 2026; field details from the Meshy API docs as gathered in earlier drafts (and verified in skill v1.0, Oct 2026). Items marked "(unverified — confirm on your platform)" were not confirmed first-party.*
 
-*Verified against the Meshy API docs (Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh, Rigging, Animation, Text to Motion, Pricing, Asset Retention, Changelog), October 2026.*
+## Model ids
 
-## Model IDs
-
-| `ai_model` | Status | Notes |
-|---|---|---|
-| `meshy-7.1` | Current | Pin it for reproducible pipelines. Only model that accepts `geometry_resolution` `2k`/`4k`. |
-| `latest` | Default | Currently = `meshy-7.1` on Text/Image/Multi-Image to 3D. **On Retexture, `latest` = Meshy 7** (no 7.1 there yet). |
-| `meshy-7` | Deprecated | Still works; migrate to `meshy-7.1`. |
-| `meshy-6` | Supported | Only model that emits an emission map and honours `remove_lighting`. |
-| `meshy-6-lite` | Supported | 5-credit fast mesh; no 4K/8K texture, no `image_enhancement`/`remove_lighting`. |
-| `meshy-t2.5` / `meshy-t2` | Smart Topology only | Use with `model_type: "smart-topology"`. `t2.5` is the default (sharper game-asset detail); `t2` gives natively separated parts. Triangle output only. Not on Multi-Image. |
-
-`meshy-5` was retired 10 Oct 2026 (returns 400).
-
-## Text to 3D — Preview (geometry)
-
-`POST /openapi/v2/text-to-3d`
-
-| Field | Type | Default | Values / limits | Notes |
-|---|---|---|---|---|
-| `mode` | string | — (required) | `"preview"` | Mesh only, no texture. |
-| `prompt` | string | — (required) | ≤ 800 chars | Geometry description. |
-| `model_type` | string | `standard` | `standard`, `smart-topology`, `lowpoly` (deprecated, retires 30 Oct 2026) | Smart Topology ignores `should_remesh`/`decimation_mode`. |
-| `ai_model` | string | `latest` | see table above | |
-| `geometry_resolution` | string | `standard` | `standard`, `2k` (2048³), `4k` (4096³) | 7.1/`latest` only. +5 credits for either Ultra tier. |
-| `should_remesh` | bool | `false` (Meshy 6/7) | | Keep `false` for max fidelity. |
-| `topology` | string | `triangle` | `triangle`, `quad` | Applies when remeshing. `quad` + Smart Topology = error. |
-| `target_polycount` | int | 30,000 (remesh) | Remesh 100–300,000 · `meshy-t2` 100–15,000 (def 4,000) · `meshy-t2.5` 100–30,000 (def 15,000) | Actual count may vary. |
-| `decimation_mode` | int | — | `1` ultra · `2` high · `3` medium · `4` low (adaptive) | Overrides `target_polycount`. |
-| `pose_mode` | string | `""` | `a-pose`, `t-pose`, `""` | Use for anything you'll rig. |
-| `moderation` | bool | `false` | | Screens the prompt. |
-| `target_formats` | string[] | all except `3mf` | `glb`, `obj`, `fbx`, `stl`, `usdz`, `3mf` | Fewer formats = faster completion. `3mf` only when requested. |
-| `alpha_thumbnail` | bool | `false` | | Adds `alpha_thumbnail_url` (RGBA preview). |
-| `auto_size` | bool | `false` | | AI estimates real-world height and rescales. |
-| `origin_at` | string | `bottom` | `bottom`, `center` | Only with `auto_size: true`. |
-
-## Text to 3D — Refine (texture)
-
-Same endpoint, `mode: "refine"`. Textures the Preview mesh without regenerating it.
-
-| Field | Type | Default | Values / limits | Notes |
-|---|---|---|---|---|
-| `preview_task_id` | string | — (required) | a `SUCCEEDED` preview | The continuity link. |
-| `texture_prompt` | string | — | ≤ 800 chars | Surface only. |
-| `texture_image_url` | string | — | jpg/jpeg/png/webp, ≤ 20 MB, URL or data URI | If sent with `texture_prompt`, the text wins. |
-| `enable_pbr` | bool | `false` | | Adds metallic, roughness, normal. No emission on 7.1. |
-| `texture_resolution` | string | `2k` | `2k`, `4k`, `8k` | 4K/8K need `meshy-6`, `meshy-7.1` or `latest`. |
-| `ai_model` | string | inherited | | **Omit** to keep the preview's model. |
-| `remove_lighting` | bool | `true` | | Only acts on `meshy-6`; 7.1 ignores it. |
-| `moderation`, `target_formats`, `alpha_thumbnail`, `auto_size`, `origin_at` | | | | As in Preview. |
-
-## Image to 3D (single image)
-
-`POST /openapi/v1/image-to-3d`
-
-| Field | Type | Default | Values / limits | Notes |
-|---|---|---|---|---|
-| `image_url` | string | — | jpg/jpeg/png/webp, ≤ 20 MB, URL or data URI | One of this or `input_task_id`. |
-| `input_task_id` | string | — | `SUCCEEDED` API Text to Image / Image to Image task with exactly one image | Wins if both sent. |
-| `model_type` | string | `standard` | `standard`, `smart-topology`, `lowpoly` (deprecated) | |
-| `ai_model` | string | `latest` | | |
-| `geometry_resolution` | string | `standard` | `standard`, `2k`, `4k` | 4K supported here. |
-| `should_texture` | bool | `true` | | `false` = mesh-only iteration. |
-| `enable_pbr` | bool | `false` | | Needs `should_texture: true`. |
-| `texture_resolution` | string | `2k` | `2k`, `4k`, `8k` | |
-| `texture_prompt` / `texture_image_url` | string | — | ≤ 800 chars / image as above | Send one; text wins. |
-| `image_enhancement` | bool | `true` | | `false` keeps the input's exact look (clean renders). Error on `meshy-6-lite`/Smart Topology. |
-| `remove_lighting` | bool | `true` | | Acts on `meshy-6` only; 7.1 accepts and ignores. |
-| `should_remesh`, `topology`, `target_polycount`, `decimation_mode` | | | as Text to 3D | |
-| `save_pre_remeshed_model` | bool | `false` | | Extra `pre_remeshed_glb` when `should_remesh: true`. |
-| `pose_mode` | string | `""` | `a-pose`, `t-pose`, `""` | |
-| `multi_view_thumbnails` | bool | `false` | | Front/right/back/left previews (~+3 s). **Documented as applying only when `auto_size: true`.** |
-| `target_formats`, `auto_size`, `origin_at`, `alpha_thumbnail`, `moderation` | | | as Text to 3D | |
-
-## Multi-Image to 3D (1–4 views)
-
-`POST /openapi/v1/multi-image-to-3d` — no `model_type` field (no Smart Topology).
-
-| Field | Type | Default | Values / limits | Notes |
-|---|---|---|---|---|
-| `image_urls` | string[] | — | 1–4 images, jpg/jpeg/png/webp, ≤ 20 MB each | Same object, same pose. For 7.1, **image 1 = front**; order of the rest doesn't matter. |
-| `input_task_id` | string | — | API Text/Image to Image (incl. Multi-View) task | Wins if both sent. |
-| `geometry_resolution` | string | `standard` | `standard`, `2k` | **No `4k`.** |
-| `texture_image_urls` | string[] | — | 1–4 images, front first | 7.1/`latest` only; can't combine with `texture_prompt` or `texture_image_url`. |
-| `texture_prompt` / `texture_image_url` | | — | as Image to 3D | |
-| `image_enhancement` | bool | `true` | | |
-| `remove_lighting` | bool | `true` | | Listed as supported for 7.1 on this endpoint (unlike single Image to 3D) — verify visually. |
-| all other fields | | | as Image to 3D | `target_polycount` default 30,000. |
-
-## Retexture
-
-`POST /openapi/v1/retexture`
-
-| Field | Type | Default | Values / limits | Notes |
-|---|---|---|---|---|
-| `input_task_id` | string | — | `SUCCEEDED` Text to 3D preview/refine, Image to 3D or Remesh task | Wins over `model_url`. |
-| `model_url` | string | — | glb/gltf/obj/fbx/stl; URL ≤ 400 MB, data URI ≤ 100 MB | >100 MB: ≤10M tris, no Draco, binary FBX 7.1+. |
-| `text_style_prompt` | string | — | ≤ 800 chars | One style input required. |
-| `image_style_url` | string | — | jpg/jpeg/png/webp ≤ 20 MB | Overrides text if both sent. |
-| `multiview_image_urls` | string[] | — | 1–4, front first | Exclusive; requires `ai_model: "meshy-7"`. |
-| `ai_model` | string | `latest` (= Meshy 7) | `meshy-6-lite`, `meshy-6`, `meshy-7`, `latest` | |
-| `enable_original_uv` | bool | `false` | | `true` keeps existing UVs — use it for Meshy meshes and for texel-consistent libraries. |
-| `enable_pbr`, `texture_resolution`, `remove_lighting`, `target_formats`, `alpha_thumbnail` | | | as above | |
-
-## Remesh
-
-`POST /openapi/v1/remesh` — input `input_task_id` (Text to 3D, Image to 3D, Retexture) or `model_url` (glb/gltf/obj/fbx/stl, limits as Retexture).
-
-| Field | Default | Values | Notes |
-|---|---|---|---|
-| `topology` | `triangle` | `triangle`, `quad` | `quad` = quad-dominant. |
-| `target_polycount` | 30,000 | 100–300,000 | Ignored if `decimation_mode` set. |
-| `decimation_mode` | — | `1`–`4` | Adaptive. |
-| `target_formats` | `["glb"]` | `glb`, `fbx`, `obj`, `usdz`, `blend`, `stl`, `3mf` | Only endpoint that outputs `.blend`. |
-| `resize_height`, `resize_longest_side`, `auto_size`, `origin_at`, `convert_format_only` | | | Deprecated — prefer the dedicated Resize / Convert APIs. |
-
-## Rigging · Animation · Text to Motion
-
-| Endpoint | Fields | Rules |
-|---|---|---|
-| `POST /openapi/v1/rigging` | `input_task_id` or `model_url` (GLB only) · `height_meters` (default 1.7) · `texture_image_url` (PNG) | Textured humanoid biped, clear limbs, ≤300k faces (Remesh first), face toward **+Z**. Returns rigged FBX/GLB + basic walk/run clips. 422 = pose estimation failed. |
-| `POST /openapi/v1/animations` | `rig_task_id` + exactly one of `action_id` · `action_ids` (1–10 unique) · `motion_task_id` · optional `post_process` | `post_process.operation_type`: `change_fps` (`fps` 24/25/30/60, default 30), `fbx2usdz`, `extract_armature`. `action_ids` merge into one file in array order. `motion_task_id` needs a biped rig. |
-| `GET /openapi/v1/animations/library` | `search`, `category`, `sub_category`, `action_ids` | Free. Categories: `WalkAndRun`, `BodyMovements`, `DailyActions`, `Fighting`, `Dancing`. IDs are not contiguous — look them up. |
-| `POST /openapi/v1/text-to-motion` | `prompt` (≤400, required) · `duration` (2–10 s, 0.5 steps, required) · `mode` (`prime` default / `swift`) | `prime` → FBX, `swift` → BVH. Standalone clip; apply via `motion_task_id` within 3 days. 403 = moderation. |
-
-## Credits (API)
-
-| Item | Credits |
+| Role | Values |
 |---|---|
-| Text to 3D preview, `meshy-7.1` / `meshy-6` | 20 |
-| Preview `meshy-6-lite` / `meshy-t2` / `meshy-t2.5` | 5 |
-| Ultra geometry (`2k` or `4k`), 7.1 only | +5 |
-| Refine or Retexture, 2K/4K texture | 10 |
-| Refine or Retexture, 8K texture | 15 |
-| Image to 3D / Multi-Image 7.1: mesh only · 2K/4K tex · 8K tex | 20 · 30 · 35 |
-| Remesh · Rigging · UV Unwrap | 5 each |
+| Geometry (`ai_model`) | `latest` (= `meshy-7.1`), `meshy-7.1`, `meshy-standard-latest` (v2), `meshy-6`, `meshy-6-lite`; Smart Topology `meshy-t2.5` (default), `meshy-t2`, `meshy-smart-topology-latest` (v2). `meshy-7` geometry → **400 after Dec 31, 2026**. Retired: meshy-5, `lowpoly`, `meshy-t1` |
+| Texture (`texture_model`) | `meshy-7`, `meshy-n1`, `meshy-6-lite` (Image to 3D); `meshy-7`, `meshy-n1` (Multi-Image). v2 has no `meshy-6` texture |
+
+v1→v2 texture mapping: 7.1 / latest / T2.5 / T2 / meshy-6 geometry → `meshy-7`; 6-lite → `meshy-6-lite`.
+
+## API v2 basics
+
+- Base `https://api.meshy.ai/openapi/v2/<endpoint>`; Bearer key.
+- Create returns the full task object — read `id`.
+- Tasks: `GET /openapi/v2/tasks/{id}`, `GET /openapi/v2/tasks?type=image-to-3d`, `GET /openapi/v2/tasks/{id}/stream`, `DELETE /openapi/v2/tasks/{id}`.
+- Results in `output` (e.g. `output.model_urls.glb`, `output.texture_urls[]` with `base_color`, `metallic`, `roughness`, `normal`, `emission`); your request echoed in `input`; also `consumed_credits`, `expires_at`, `task_error`.
+- Errors `{type, code, message, doc_url}`; branch on `code`: `parameter_missing`, `parameter_unknown`, `parameters_conflict`, `parameter_out_of_range`, `parameter_invalid_value`, `input_task_not_ready`, `input_task_expired`, `input_task_unsupported`, `input_file_invalid`, `rate_limit_exceeded`, `task_not_found`, `route_not_found`.
+- `target_formats` default is **GLB only** in v2 (v1 returned GLB, OBJ, FBX, STL, USDZ).
+
+## Text to 3D (`/text-to-3d`, v2 one call)
+
+| Field | Values | Default |
+|---|---|---|
+| `prompt` | ≤800 chars (over → 400) | required |
+| `ai_model` | see ids | `latest` |
+| `texture_model` | `meshy-7`, `meshy-n1`, `meshy-6-lite` | required unless `should_texture: false` |
+| `should_texture` | bool | true |
+| `texture_prompt` / `texture_image_url` | one only | — |
+| `enable_pbr`, `texture_resolution` | bool; `2k`/`4k`/`8k` | false; 2k |
+| `geometry_resolution` | `standard`, `2k`, `4k` (7.1) | standard |
+| `model_type` | `standard`, `smart-topology` (Text to 3D still reads it in v2) | standard |
+| `pose_mode` | `a-pose`, `t-pose`, `""` | `""` |
+| `moderation` | bool | false |
+
+One-call tasks can't be refined (texture later via Retexture) and can't be Model-Edited. `count` > 1 → 400. Sending `mode` uses the deprecated v1-style preview/refine flow (stops Mar 15, 2027).
+
+## Image to 3D (`/image-to-3d`)
+
+| Field | Values | Default |
+|---|---|---|
+| `image_url` or `input_task_id` | JPG/JPEG/PNG/WebP, ≤20 MB, URL or data URI; or a succeeded Text/Image-to-Image task with one image | required |
+| `ai_model` | geometry ids incl. Smart Topology (**no `model_type` in v2** → 400) | `latest` |
+| `geometry_resolution` | `standard`, `2k` (2048³), `4k` (4096³, 7.1 only) | standard; Ultra +5 credits |
+| `texture_model` | `meshy-7`, `meshy-n1`, `meshy-6-lite` | required if textured |
+| `should_texture` | bool | true |
+| `enable_pbr` | bool (not N1) | false |
+| `texture_resolution` | `2k`, `4k`, `8k` (N1 / 6-lite 2k only) | 2k |
+| `texture_prompt` ≤800 / `texture_image_url` | one only; not N1 prompt | — |
+| `image_enhancement` | bool; redraws input (7.1, 6 only) | true |
+| `should_remesh` | bool | **false on 7.1** (true on 6-lite) |
+| `topology` | `triangle`, `quad` (not with T2/T2.5) | triangle |
+| `target_polycount` | remesh 100–300,000 (30,000); T2.5 100–30,000 (15,000); T2 100–15,000 (4,000) | — |
+| `auto_polycount` | bool, T2.5 only; not with `target_polycount` | false |
+| `decimation_mode` | 1–4 (overrides polycount) | — |
+| `save_pre_remeshed_model` | bool | false |
+| `pose_mode` | `a-pose`, `t-pose`, `""` | `""` |
+| `remove_lighting` | acts only on meshy-6; ignored on 7.1 | — |
+| `auto_size`, `origin_at` | bool; `bottom`/`center` | false; bottom |
+| `multi_view_thumbnails` | bool (only with `auto_size: true`) | false |
+| `thumbnail_resolution` | `512`, `1024` | 512 |
+| `target_formats` | glb, obj, fbx, stl, usdz, 3mf | v2: glb |
+
+## Multi-Image to 3D (`/multi-image-to-3d`)
+`image_urls` 1–4 of one object (front first on 7.1), ≤20 MB each; `texture_model` `meshy-7` or `meshy-n1`; `texture_image_urls` 1–4 (separate texture views, not with `texture_prompt`); `geometry_resolution` standard/2k (**no 4k**); no Smart Topology; no `prompt`.
+
+## Retexture (`/retexture`)
+
+| v1 | v2 |
+|---|---|
+| `ai_model` | `texture_model` (required) |
+| `text_style_prompt` (≤800) | `texture_prompt` |
+| `image_style_url` | `texture_image_url` |
+| `multiview_image_urls` (1–4, front first; needs explicit meshy-7/N1) | same concept (unverified name in v2 — confirm on your platform) |
+| `enable_original_uv: true` | `uv_mode: "preserve"` (`regenerate` = v1 default behaviour; `preserve` fails with `model_insufficient_uv` on thin UVs) |
+
+Input: `input_task_id` (Text/Image/Remesh/Retexture tasks) or `model_url` (GLB/glTF/OBJ/FBX/STL, ≤400 MB by URL / 100 MB data URI). N1 handles up to 7,999,999 faces.
+
+## Model Edit (`/model-edit`, Dec 3, 2026; v1 and v2)
+`prompt` (one sentence, 1–600 chars, shape only), `input_task_id` or `model_url` (watertight GLB, no Draco), optional `selection_face_indices` (1–500,000), optional `reference_image_urls` (≤5). Output untextured GLB, expires 3 days. Accepts untextured 7.x / meshy-6 previews and image tasks, Remesh, Repair Printability, other edits; rejects 6-Lite, Smart Topology, 4K geometry, one-call Text to 3D, Retexture tasks. ≤4M faces/vertices; local edits reach ~1/16 of the longest side. 20 credits, refunded on failure. (Field limits from secondary sources — unverified this pass beyond the changelog.)
+
+## Rigging and animation
+
+- `POST /rigging/check` (Nov 25): 1 credit; says whether it can rig and which `animation_type`.
+- `POST /rigging`: `input_task_id` (textured humanoid ≤300k faces) or GLB `model_url` facing +Z; `height_meters` (v1 default 1.7; **send it** in v2); `skeleton_template` (e.g. `mixamo`, `ue5_mannequin`; also reported `unity_humanoid`, `maya_human_ik`, `blender_rigify_basic_human`, `max_biped`, `cc5_hd_neutral_base`, `daz_genesis9`, `meshyrig` — full list unverified) — **v1 default `meshyrig`, v2 default `mixamo`**; v2 files without fingers have 28 bones in meters (v1: 24 bones, cm, root scale 0.01); `include_fingers: true`; `animation_type: "quadruped"` for four-legged animals (walking/running included). 5 credits. Returns walking + running clips. 422 = not riggable.
+- `POST /animations`: `rig_task_id` + one of `action_id`, `action_ids` (1–10, merged in order), `motion_task_id` (Text to Motion, biped only); `post_process` `change_fps` (24/25/30/60), `fbx2usdz`, `extract_armature`. 3 credits per action.
+- `GET /animations/library` (free): `search`, `category` (`WalkAndRun`, `BodyMovements`, `DailyActions`, `Fighting`, `Dancing`), `rig_type` biped/quadruped.
+- Text to Motion: `prime` (10 cr, FBX) / `swift` (3 cr, BVH); prompt ≤400; 2–10 s.
+
+## Credits (Meshy API)
+
+| Job | Credits |
+|---|---|
+| 7.1 / latest / meshy-6 mesh only | 20 |
+| …textured 2K/4K · 8K | 30 · 35 |
+| Ultra geometry (2k/4k) | +5 |
+| 6-lite mesh / textured | 5 / 15 |
+| Smart Topology T2 / T2.5 | 15 web (changelog once said 5 for T2 — check `consumed_credits`) |
+| Retexture 2K/4K · 8K · N1 | 10 · 15 · 10 |
+| Model Edit | 20 |
+| Rigging · Rigging Check | 5 · 1 |
 | Animation | 3 per action |
-| Text to Motion `prime` / `swift` | 10 / 3 |
-| Convert · Resize | 1 |
-| Analyze Printability · Repair Printability | free · 10 |
+| Remesh · UV unwrap · Convert · Resize | 5 · 5 · 1 · 1 |
+| Auto Split · Relief | 10 · 20 |
 
-Failed tasks refund. Deleting a `PENDING` task refunds; `IN_PROGRESS` returns 409. Web-app pricing and subscription gating (Ultra tiers and 7.1 downloads need a subscription in the workspace) differ from API credits.
+Free accounts get 402 on the API. Rate limits: 20 req/s (Pro–Studio), 100 (Enterprise); concurrent tasks Pro 10, Premium 30, Studio 60, Ultra/Enterprise 100+; 429 with `Retry-After`.
 
-## Outputs & Retention
+## Routes
 
-- Task object: `status` (`PENDING`, `IN_PROGRESS`, `SUCCEEDED`, `FAILED`, `CANCELED`), `progress`, `model_urls`, `texture_urls` (`base_color`, + `metallic`/`roughness`/`normal` with PBR), `thumbnail_url`, `consumed_credits`, `task_error`.
-- **API assets are kept 3 days (non-Enterprise), then deleted.** Signed URLs stop at `expires_at`. Download on `SUCCEEDED`; chain by task ID while retained.
-- USDZ exports are in metres (since 12 Oct 2026).
-
-## Format Choice
-
-| Format | Use |
-|---|---|
-| GLB | Default review/web/interchange, keeps PBR |
-| FBX | Rigging, animation, Unity/Unreal/Maya |
-| OBJ (+MTL) | Static interchange |
-| STL / 3MF | Printing (3MF opt-in) |
-| USDZ | Apple AR |
-| BLEND | Remesh output only |
-
-## Recommended Combinations
-
-| Workflow | Endpoint | Key settings |
-|---|---|---|
-| Shape exploration | Text to 3D preview | `meshy-7.1`, `standard`, no remesh, `["glb"]` |
-| Hero prop / close-up | Text or single Image | `geometry_resolution: 4k`, no remesh → refine `4k`/`8k`, `enable_pbr` |
-| Accurate asymmetric object | Multi-Image | 3–4 consistent views, `2k`, `image_enhancement: false` for clean renders |
-| Rig-ready humanoid | Text/Image/Multi | `pose_mode: a-pose`, textured, then Remesh ≤300k → Rigging |
-| Real-time game asset | Smart Topology or Remesh | `meshy-t2.5` 5k–15k, or Remesh `quad`/`triangle` to budget |
-| Variant skins of one mesh | Retexture | `input_task_id` of master, `enable_original_uv: true` |
-| 3D print | Text/Image → Repair Printability | prompt "solid, watertight", `["stl","3mf"]` |
-
-## Meshy 7 → 7.1 Migration
-
-| Old | 7.1 |
-|---|---|
-| `ai_model: "meshy-7"` | `"meshy-7.1"` (pin; don't rely on `latest`) |
-| `ultra_mode: true` | `geometry_resolution: "2k"`; `"4k"` for text/single image |
-| `hd_texture: true` | `texture_resolution: "4k"` |
-| `is_a_t_pose` | `pose_mode` |
-| `art_style`, `symmetry_mode`, `surface_mode`, `negative_prompt` | No effect — style goes in the prompt |
-| `model_type: "lowpoly"` | `smart-topology` + `meshy-t2.5` before 30 Oct 2026 |
-| `/v2/text-to-3d` | `/openapi/v2/text-to-3d` |
-
-Prompts transfer unchanged, but 7.1 renders more micro-detail as real geometry — regression-test polycount, decimation and printability.
+| Route | 7.1 | Texture models | Smart Topology | Notes |
+|---|---|---|---|---|
+| Meshy API v2 | yes | all three | T2.5, T2 | target here |
+| Meshy API v1 | yes | via `texture_model` | `model_type` + id | frozen Jan 15, stops Mar 15, 2027 |
+| Meshy CLI (`meshy-cli` 0.8.9) | yes | `--texture-model` | default T2.5 | rigging flags limited (use `--data`) |
+| Meshy MCP (local / `https://mcp.meshy.ai/mcp`) | yes | v0.6.0 predates N1 | T2 | |
+| Fal | `fal-ai/meshy/v7.1/image-to-3d`, `/multi-image-to-3d` | `texture_model` on single only | separate endpoints | no 7.1 text, no Retexture; inline rig/animate ($0.80 base, +$0.20 tex, +$0.20 rig, +$0.12 anim) |
+| Magnific (`models3d_generate`) | `meshy-7.1` | not exposed (no N1) | T2 only | own rig/remesh/retexture tools |
+| Web app | High Detail 7.1 | toggle | T2.5 | Ultra 2K default on paid; text-to-3D page may be stale |
