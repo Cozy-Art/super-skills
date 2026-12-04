@@ -222,6 +222,8 @@ Negative: identity drift, face morph, stiff movement.
 - [ ] All descriptors are literal and observable (not abstract)?
 - [ ] Style uses specific genre anchors (not vague adjectives)?
 - [ ] Negative prompt included?
+- [ ] Does the brief describe one moment? Then write one shot, not a multi-shot sequence.
+- [ ] Does the written timeline end at or before the suggested `duration`, and at or before 15 s?
 
 **Multi-shot specific:**
 - [ ] Core character descriptors repeated verbatim in every shot?
