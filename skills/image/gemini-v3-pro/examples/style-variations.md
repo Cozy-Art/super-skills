@@ -20,7 +20,7 @@ from upper left at 45 degrees creating dimension, soft fill light from right pre
 harsh shadows, subtle rim light from behind defining the edge. The background is a gradient 
 from charcoal gray to black. Every detail is sharp—stitching, hardware engravings, leather 
 texture, wood grain. Shot with 100mm macro lens at f/8 for maximum depth of field. Color 
-accurate with perfect white balance. 3:4 portrait orientation. The aesthetic is premium, 
+accurate with perfect white balance. The aesthetic is premium, 
 sophisticated, tactile. Commercial product photography with DSLR quality and post-processing 
 polish.
 ```
@@ -45,11 +45,11 @@ He stares out the window where neon signs cast colored light (red and blue) acro
 weathered face. A cup of coffee and scattered case files sit on the Formica table. The 
 diner interior has warm yellow-orange lights contrasting with the cool blue night visible 
 through windows. Venetian blind shadows create dramatic lines. Shot with anamorphic lens 
-aesthetic—2.39:1 aspect ratio with characteristic lens flares from the neon lights. Film 
+aesthetic with characteristic lens flares from the neon lights. Film 
 grain visible, giving texture. Color graded with crushed blacks, muted midtones, and 
 saturated highlights. Shallow depth of field isolates the detective while background 
 blurs into bokeh. The mood is lonely, contemplative, noir. Cinematic feature film aesthetic 
-with sophisticated color science. 21:9 ultrawide cinematic ratio.
+with sophisticated color science.
 ```
 
 ### Configuration Notes
@@ -74,8 +74,7 @@ with plants and flowing water. The figure's pose mirrors on both sides creating 
 The art style is contemporary digital illustration with clean vector-like shapes, limited 
 color palette (navy blue, coral pink, mint green, and cream), and flat shading with 
 minimal gradients. Subtle texture overlay gives analog warmth to the digital aesthetic. 
-Bold graphic shapes and simplified forms make the concept immediately readable. 3:4 
-portrait orientation. The mood is thoughtful, balanced, modern. Editorial illustration 
+Bold graphic shapes and simplified forms make the concept immediately readable. The mood is thoughtful, balanced, modern. Editorial illustration 
 style similar to contemporary magazine artwork—sophisticated but accessible.
 ```
 
@@ -101,7 +100,7 @@ with warm yellow-orange cast, soft focus with glow in highlights, visible grain 
 slight vignetting in corners, and the characteristic color palette of Kodachrome film. 
 Light leaks create ethereal flares in the upper corner. The colors lean warm with muted 
 saturation—avocado greens, burnt oranges, golden yellows, and chocolate browns. The 
-composition is slightly off-center and casual, like a candid moment. 4:5 portrait orientation. 
+composition is slightly off-center and casual, like a candid moment. 
 The mood is nostalgic, romantic, carefree. Vintage analog film photography aesthetic with 
 authentic period feel.
 ```
@@ -129,8 +128,7 @@ shadows—just gentle dimensional modeling. The composition is perfectly centere
 generous negative space around the subject. Every line is clean and precise. The color 
 palette is restricted: white, frosted glass transparency, black text, and muted green. 
 The aesthetic is about restraint and refinement—what's excluded is as important as what's 
-included. Shot with 100mm lens for compression, f/11 for complete sharpness. 1:1 square 
-format. The mood is calm, pure, sophisticated. Minimalist product photography aesthetic 
+included. Shot with 100mm lens for compression, f/11 for complete sharpness. The mood is calm, pure, sophisticated. Minimalist product photography aesthetic 
 similar to high-end skincare brands.
 ```
 
@@ -158,7 +156,7 @@ more refined detail in the path and gate. The color palette is rich and saturate
 maintains painterly quality rather than photographic precision. Colors blend and interact 
 like wet oil paint—no hard digital edges. Subtle canvas texture visible throughout. The 
 style combines impressionist color and light with enough representational detail to be 
-readable. 4:5 portrait orientation. The mood is romantic, peaceful, idyllic. Traditional 
+readable. The mood is romantic, peaceful, idyllic. Traditional 
 oil painting aesthetic with contemporary subject.
 ```
 
@@ -186,7 +184,7 @@ and vibrant purples. The lighting is entirely artificial: neon tubes, LED screen
 holographic projections. The atmosphere is dense with moisture making all lights glow 
 and bloom. Vertical lines dominate with towering architecture. The style combines photo-
 realistic urban details with heightened color and futuristic elements. Shot with wide-angle 
-lens, looking slightly upward. 9:16 vertical orientation. The mood is dystopian, electric, 
+lens, looking slightly upward. The mood is dystopian, electric, 
 immersive. Cyberpunk 2077 and Blade Runner aesthetic with maximalist neon.
 ```
 
@@ -213,7 +211,7 @@ and granulation texture, and loose organic edges rather than crisp lines. The co
 is gentle and harmonious—soft oranges and rusty reds for the fox, sage greens and olive 
 for foliage, soft yellows for flowers, and lavender shadows. White of the paper provides 
 luminosity. Visible paper texture throughout. Some areas detailed while others are loose 
-suggesting forms with minimal brushstrokes. 3:4 portrait orientation. The mood is gentle, 
+suggesting forms with minimal brushstrokes. The mood is gentle, 
 magical, storybook charm. Traditional watercolor illustration aesthetic.
 ```
 
@@ -242,7 +240,7 @@ garment's architectural structure. The model's positioning and the garment creat
 shapes—triangles, sharp angles, bold lines. The overall aesthetic is stark, minimalist, 
 focused entirely on form and structure. Shot with 85mm lens at f/5.6 for sharp focus. 
 High contrast black and white aesthetic with slight cool tone, or severely desaturated 
-color maintaining only the white garment and cool skin tones. 3:4 portrait orientation. 
+color maintaining only the white garment and cool skin tones. 
 The mood is edgy, artistic, avant-garde. Contemporary fashion editorial style.
 ```
 
@@ -270,7 +268,7 @@ aesthetic of vintage travel advertising. The composition is balanced and graphic
 strong horizontals and verticals. The mountains in the background are rendered as simple 
 geometric shapes in dusty blue. Typography space is considered in the composition. The 
 style evokes screen-printed posters with registration slightly off creating authentic 
-vintage feel. 2:3 portrait orientation. The mood is nostalgic, optimistic, Mid-Century 
+vintage feel. The mood is nostalgic, optimistic, Mid-Century 
 Modern. Vintage travel poster aesthetic from the golden age of air travel.
 ```
 

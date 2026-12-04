@@ -18,7 +18,7 @@ just small gold hoop earrings. She is looking directly at the camera with an app
 competent expression. Set in a modern glass-walled office with soft-focus city skyline 
 visible through windows behind her. Illuminated by soft diffused daylight from camera left 
 mixed with warm interior lighting. Shot with 85mm lens at f/2.8 for shallow depth of field, 
-keeping face sharp while background blurs. 3:4 portrait orientation. The mood is professional, 
+keeping face sharp while background blurs. The mood is professional, 
 trustworthy, and inspiring.
 ```
 
@@ -48,9 +48,10 @@ and wearing round tortoiseshell glasses. She's wearing a cream cable-knit sweate
 vintage denim jacket. She is sitting by a window in a cozy coffee shop, holding a ceramic 
 mug with both hands, looking thoughtfully out the window with a gentle smile. Morning 
 sunlight streams through the window, creating warm golden highlights in her hair. Shot with 
-50mm lens, shallow depth of field with the background softly blurred. 4:5 portrait orientation. 
+50mm lens, shallow depth of field with the background softly blurred. 
 The mood is peaceful, contemplative, and warm.
 ```
+**Suggested aspect ratio:** 4:5 — set in the tool, not in the prompt
 
 ### Scene 2: Same Character, Park Walking (Multi-Turn)
 ```
@@ -59,8 +60,9 @@ fallen leaves on the ground. She's looking up at trees with sunlight filtering t
 branches, still wearing the cream sweater and denim jacket. Maintain her exact facial 
 features: curly auburn hair, freckles, green eyes, tortoiseshell glasses. Keep identical 
 hair texture and color. Medium shot from slightly behind and to the side. Golden hour 
-lighting creates warm backlighting. 16:9 landscape orientation. Mood: serene and reflective.
+lighting creates warm backlighting. Mood: serene and reflective.
 ```
+**Suggested aspect ratio:** 16:9 — set in the tool, not in the prompt
 
 ### Scene 3: Same Character, Evening Reading (Multi-Turn)
 ```
@@ -69,8 +71,9 @@ in the evening, holding an open book, wearing the same cream sweater. Keep her c
 auburn hair, freckles, green eyes, and tortoiseshell glasses identical to previous 
 generations. She's illuminated by warm lamplight from a vintage brass reading lamp 
 beside her. Cozy interior with bookshelves visible in soft-focus background. Close-up 
-portrait, 3:4 orientation. Mood: cozy, intimate, peaceful.
+portrait. Mood: cozy, intimate, peaceful.
 ```
+**Suggested aspect ratio:** 3:4 — set in the tool, not in the prompt
 
 ### Configuration Notes
 - **Method:** Multi-turn conversation mode (one continuous thread)
@@ -92,7 +95,7 @@ tone, eye color, and hair style from the reference image. They are now wearing a
 blue suit with a white shirt, looking confidently at the camera with a slight smile. 
 Studio lighting setup: key light from camera left at 45 degrees, soft fill light from 
 right, subtle rim light from behind. Shot with 85mm lens at f/1.8 for creamy background 
-bokeh. 3:4 portrait orientation. Professional, clean aesthetic with neutral gray background.
+bokeh. Professional, clean aesthetic with neutral gray background.
 ```
 
 ### Configuration Notes
@@ -124,8 +127,9 @@ wearing a burgundy flannel shirt.
 
 All three are laughing together, coffee cups on the table. Natural afternoon sunlight 
 with dappled shade from a tree overhead. Shot with 35mm lens capturing all three 
-comfortably in frame. 16:9 landscape orientation. The mood is friendly, warm, and genuine.
+comfortably in frame. The mood is friendly, warm, and genuine.
 ```
+**Suggested aspect ratio:** 16:9 — set in the tool, not in the prompt
 
 ### Follow-up: Reframe Same Characters
 ```
@@ -134,8 +138,9 @@ focusing just on their faces as they lean in together. Maintain exact facial fea
 hair, skin tones, and clothing for all three: the man with curly dark hair in green 
 henley, the woman with platinum blonde ponytail in pink cardigan, and the man with 
 shaved head and beard in burgundy flannel. Same outdoor setting with natural light. 
-Intimate close-up shot. 1:1 square format. Keep the genuine, friendly connection.
+Intimate close-up shot. Keep the genuine, friendly connection.
 ```
+**Suggested aspect ratio:** 1:1 — set in the tool, not in the prompt
 
 ### Configuration Notes
 - **Method:** Multi-turn conversation
@@ -155,8 +160,9 @@ Create a photorealistic portrait of a woman in her mid-20s with long wavy dark b
 hair, hazel eyes, olive skin, and a bright enthusiastic smile showing teeth. She's 
 wearing a casual yellow sundress. Natural outdoor lighting on a sunny day. Her face 
 has youthful smooth skin, bright eyes full of optimism. Shot with 85mm lens, shallow 
-depth of field. 3:4 portrait orientation. Mood: energetic, hopeful, carefree.
+depth of field. Mood: energetic, hopeful, carefree.
 ```
+**Suggested aspect ratio:** 3:4 — set in the tool, not in the prompt
 
 ### Same Character - Age 40s
 ```
@@ -166,9 +172,10 @@ has subtle gray strands at the temples and is styled in a sophisticated shoulder
 cut. Her face shows natural aging with gentle laugh lines around eyes and mouth, 
 slightly more defined bone structure. She wears a tailored burgundy blouse. Her 
 expression is warm but more measured—mature confidence instead of youthful enthusiasm. 
-Same lighting style and 85mm lens. 3:4 portrait orientation. Mood: wise, grounded, 
+Same lighting style and 85mm lens. Mood: wise, grounded, 
 accomplished.
 ```
+**Suggested aspect ratio:** 3:4 — set in the tool, not in the prompt
 
 ### Same Character - Age 60s
 ```
@@ -176,9 +183,10 @@ Show this same woman now in her mid-60s. Keep the same hazel eyes and bone struc
 Her hair is now silver-gray with elegant natural waves, worn shorter. More pronounced 
 smile lines and gentle wrinkles that speak to a life well-lived. She wears a soft 
 cream cashmere sweater. Her expression radiates quiet contentment and deep wisdom. 
-Same photorealistic style and lighting approach. 3:4 portrait orientation. Mood: 
+Same photorealistic style and lighting approach. Mood: 
 serene, reflective, dignified.
 ```
+**Suggested aspect ratio:** 3:4 — set in the tool, not in the prompt
 
 ### Configuration Notes
 - **Method:** Multi-turn conversation with explicit aging instructions
@@ -198,24 +206,27 @@ Create a photorealistic close-up portrait of a man in his early 30s with short d
 hair, light stubble, blue-gray eyes, and fair skin. He wears a simple charcoal gray 
 t-shirt. His expression is neutral and relaxed, looking directly at camera. Even, 
 soft lighting from slightly above. Simple medium gray background. Shot with 85mm lens 
-at f/2.0. 1:1 square format. Clean, actor headshot style.
+at f/2.0. Clean, actor headshot style.
 ```
+**Suggested aspect ratio:** 1:1 — set in the tool, not in the prompt
 
 ### Same Character - Joy
 ```
 Same character from previous image, but now with a genuine, broad smile that reaches 
 his eyes, creating crow's feet at the corners. Keep identical facial features, hair, 
 stubble, eye color, and clothing. His entire face is lit up with authentic happiness. 
-Maintain same lighting and background. Same 85mm lens, 1:1 format.
+Maintain same lighting and background. Same 85mm lens.
 ```
+**Suggested aspect ratio:** 1:1 — set in the tool, not in the prompt
 
 ### Same Character - Concern
 ```
 Same character again, now with a concerned, worried expression. Eyebrows slightly 
 furrowed, lips pressed together, eyes showing apprehension. Keep all facial features, 
 hair, stubble, and clothing identical to previous images. Same studio setup and lighting. 
-85mm lens, 1:1 format.
+85mm lens.
 ```
+**Suggested aspect ratio:** 1:1 — set in the tool, not in the prompt
 
 ### Configuration Notes
 - **Method:** Multi-turn conversation
@@ -266,9 +277,10 @@ Using Image 1 for facial structure and Image 2 for styling aesthetic, create a n
 character portrait. Take the bone structure, face shape, and general features from 
 Image 1, but apply the hairstyle, fashion sense, and color palette from Image 2. 
 The result should be a cohesive new character that feels like a natural blend of 
-both references. Medium shot portrait, 3:4 orientation. Natural lighting, professional 
+both references. Medium shot portrait. Natural lighting, professional 
 photography style.
 ```
+**Suggested aspect ratio:** 3:4 — set in the tool, not in the prompt
 
 ### Configuration Notes
 - **Reference Images:** 2 (both human references)

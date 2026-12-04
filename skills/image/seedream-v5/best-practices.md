@@ -192,16 +192,21 @@ For complex style transfers (color grading, material changes, lighting shifts), 
 
 ### When to Use JSON Mode
 - **Multi-subject scenes** with 3+ elements needing specific placement
-- **Commercial art direction** with precise layout requirements
+- **Commercial art direction** only when it is a multi-element layout. Commercial intent alone does not count
 - **Brand work** requiring per-element HEX color control
 - **Product flat lays** with defined spatial arrangement
 - **UI mockups** and poster layouts with compositional precision
 
 ### When to Use Plain Text
-- **Single-subject** scenes
+- **Single-subject** scenes, including single-subject commercial and advertising images
 - **Creatively open** prompts where model freedom is desired
 - **Artistic/emotional** content where rigid positioning would harm the result
 - **Simple scenes** that don't need positional control
+
+### Tie-break: composition first, use case second
+If a brief matches both lists (a single-subject fashion image for a print advert, say), subject count wins:
+fewer than 3 placed elements and no multi-element HEX control → plain text. Use JSON only when the layout
+itself has several positioned parts.
 
 ### JSON Template
 

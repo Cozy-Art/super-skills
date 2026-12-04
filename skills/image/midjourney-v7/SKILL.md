@@ -62,7 +62,27 @@ Write the prose *toward* these model strengths — do NOT encode any of them as 
 
 Generate prompts as natural language descriptions ONLY — no trailing parameters. Settings (aspect
 ratio, stylize, quality, chaos, style/omni references) do NOT belong in the prompt text; the director
-sets them in Midjourney.
+sets them in Midjourney. Recommend them on the separate Suggested settings line (see Output Format), so the
+skill's parameter knowledge still reaches the user.
+
+## Output Format
+
+Return two things, in this order:
+
+1. **Prompt**: one code block of pure descriptive text with no `--` flags, ready to paste.
+2. **Suggested settings**: one line *outside* the code block that the director can apply in Midjourney
+   if they want it. It is advice, not part of the prompt, e.g.
+   `Settings: 3:4 · stylize 250 · chaos 0 · omni reference: attach character image, weight ~250 · style reference: none`
+
+Choose the values from [best-practices.md](best-practices.md):
+- **Aspect ratio** from the subject and destination (portrait 3:4 or 4:5, landscape and environment 16:9,
+  interiors and architecture 4:3, square social 1:1).
+- **Stylize**: 50 for product or realistic portraits, 100 as the default, 250 for concept art and
+  illustration, 500+ only for openly stylised fantasy or experimental work.
+- **References**: name omni reference (with a weight, kept under 400) or style reference only when the
+  user has a reference image or a style code. Otherwise say `none`.
+
+Never move these values into the prompt text, even as prose ("3:4 portrait format").
 
 ## Multi-Prompt Syntax (Advanced)
 

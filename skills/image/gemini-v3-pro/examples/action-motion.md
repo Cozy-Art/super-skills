@@ -19,7 +19,7 @@ perfectly aligned in form, showing athletic grace. The background is an outdoor 
 golden hour, slightly blurred to emphasize the subject. Warm sunset light comes from behind 
 and to the left, creating dramatic rim lighting that highlights the contours of his arms 
 and face. Shot with 70-200mm lens at f/2.8 for frozen motion but shallow background. 
-Fast shutter speed freezing the action perfectly sharp. 3:4 portrait orientation. The mood 
+Fast shutter speed freezing the action perfectly sharp. The mood 
 is intense, athletic, aspirational. Sports photography aesthetic with high contrast and 
 rich color saturation.
 ```
@@ -46,7 +46,7 @@ buildings, streetlights, and parked cars stretched horizontally suggesting speed
 is wet from recent rain, reflecting neon signs and streetlights in vibrant streaks. The 
 motion blur gives the image energy and dynamism while the sharp subject conveys control. 
 Shot with panning technique using 35mm lens at slower shutter speed (around 1/30s) to achieve 
-blur while keeping subject sharp. 16:9 landscape orientation. The mood is energetic, urban, 
+blur while keeping subject sharp. The mood is energetic, urban, 
 liberating. Color palette: deep twilight blues, warm amber streetlights, vibrant neon accents.
 ```
 
@@ -73,7 +73,7 @@ She dances barefoot on a smooth white floor. The background is a simple gradient
 white to soft gray. Dramatic side lighting creates strong shadows and highlights, 
 emphasizing the dimensionality of the fabric forms. Her face shows complete concentration 
 and grace. Shot with high shutter speed (1/1000s) to freeze the fabric motion perfectly. 
-50mm lens at f/4 for sharp focus throughout. 3:4 portrait orientation. The mood is elegant, 
+50mm lens at f/4 for sharp focus throughout. The mood is elegant, 
 artistic, expressive. Fine art dance photography aesthetic with high contrast.
 ```
 
@@ -100,7 +100,7 @@ establishing the gap he's jumping across. The background shows the distant build
 targeting, with city skyline and clouds visible beyond. The late afternoon sun creates 
 rim lighting on his silhouette. His expression shows intense focus and determination. 
 Shot with 24mm wide-angle lens from low angle to emphasize height and distance. Fast 
-shutter speed freezing the moment of suspension in air. 16:9 landscape orientation. 
+shutter speed freezing the moment of suspension in air. 
 The mood is extreme, athletic, daring. Urban sports photography with cinematic drama.
 ```
 
@@ -126,7 +126,7 @@ Her face is partially visible in profile, eyes closed, expression serene. She we
 simple white tank top. The background is a clean studio gradient from white to soft gray. 
 Soft diffused key light from the front with subtle backlight creating highlights in the 
 hair strands. Shot with 85mm lens at f/2.8 with very fast shutter speed (1/2000s) to 
-freeze every detail of the hair motion. 3:4 portrait orientation. The mood is joyful, 
+freeze every detail of the hair motion. The mood is joyful, 
 carefree, beautiful. Commercial beauty photography aesthetic with perfect lighting and 
 rich color.
 ```
@@ -153,7 +153,7 @@ arc. Wisps of steam rise around the action. His face shows concentration and pra
 skill. The professional kitchen background is slightly blurred, with stainless steel 
 surfaces and hanging pots visible. Dramatic side lighting highlights the flying vegetables 
 and steam. Shot with 50mm lens at f/2.8 with fast shutter speed to freeze the vegetables 
-in air. 16:9 landscape orientation. The mood is professional, dynamic, skillful. 
+in air. The mood is professional, dynamic, skillful. 
 Professional culinary photography with emphasis on action and technique.
 ```
 
@@ -180,7 +180,7 @@ symmetrical and controlled. The background is a gradient from deep navy blue at 
 lighter blue at bottom. Dramatic lighting from behind and side creates highlights on the 
 water edges and bottle. No visible splashing impact—the splash appears to defy gravity 
 in aesthetic formation. Shot with 100mm macro lens at very fast shutter speed (1/4000s) 
-to freeze every water droplet. 3:4 portrait orientation. The mood is refreshing, dynamic, 
+to freeze every water droplet. The mood is refreshing, dynamic, 
 premium. Commercial product photography with high-speed water capture aesthetic.
 ```
 
@@ -206,8 +206,7 @@ determination mixed with runner's high enjoyment. The camera tracks alongside he
 slight motion blur in the background suggesting speed—trees and path stretched horizontally. 
 The setting is a tree-lined trail at sunset, warm golden light filtering through leaves. 
 Dust particles visible in the light beams. Shot with panning technique at 35mm lens, 
-shutter speed around 1/125s to maintain sharp subject with blurred background. 16:9 
-landscape orientation. The mood is inspiring, determined, free. Athletic lifestyle 
+shutter speed around 1/125s to maintain sharp subject with blurred background. The mood is inspiring, determined, free. Athletic lifestyle 
 photography with cinematic quality.
 ```
 
@@ -233,8 +232,7 @@ create dynamic diagonal lines through the composition. The background is pure bl
 making the colors pop with maximum vibrancy. The paint forms show incredible detail—
 translucent edges, color mixing where streams intersect, varying thickness of ribbons. 
 Perfect studio lighting creates highlights on the wet paint surfaces. Shot with 100mm 
-lens at extremely fast shutter speed (1/8000s) to freeze all motion perfectly crisp. 
-1:1 square format. The mood is explosive, creative, joyful. Fine art color photography 
+lens at extremely fast shutter speed (1/8000s) to freeze all motion perfectly crisp. The mood is explosive, creative, joyful. Fine art color photography 
 with high-speed capture aesthetic.
 ```
 
@@ -260,7 +258,7 @@ controlled aggression. The setting is a traditional dojo with wooden floors and 
 walls diffusing soft natural light. The background is slightly blurred to emphasize the 
 subject. Particles of dust visible in the air catching the light, suggesting the force 
 of movement. Shot from slightly below with 35mm lens at f/2.8, fast shutter speed freezing 
-the peak action moment. 16:9 landscape orientation. The mood is powerful, disciplined, 
+the peak action moment. The mood is powerful, disciplined, 
 dynamic. Martial arts action photography with traditional aesthetic.
 ```
 

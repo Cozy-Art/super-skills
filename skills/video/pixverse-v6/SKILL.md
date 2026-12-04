@@ -55,6 +55,10 @@ Every effective V6 prompt follows this structure:
 
 **6. Multi-shot: repeat descriptors verbatim.** Same subject vocabulary, same environment vocabulary, same style vocabulary in every shot.
 
+**7. One generation is at most 15 seconds, and the timeline has to fit.** `duration` runs 1–15 s. If you write timestamped shot blocking, the last timestamp must be no later than the `duration` you suggest, and never past 15 s. Beats written past the ceiling are cut silently. Material longer than 15 s is split across separate generations and joined with extension or chaining (see [continuity-and-references.md](continuity-and-references.md)), never squeezed into one timeline.
+
+**8. One moment, one shot.** If the brief describes a single moment, write a single shot with no multi-shot structure. Use multi-shot only when the brief itself has more than one beat, angle or location. Don't add beats just to fill the duration.
+
 ## thinking_type Strategy
 
 | Value | When to use |

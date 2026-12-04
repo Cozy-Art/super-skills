@@ -26,8 +26,9 @@ neon reflections on the pavement, slow tracking shot.
 ```
 A young woman in a red coat walks down a wet city street at night,
 neon reflections on the pavement. Footsteps on wet pavement, distant
-traffic hum, occasional car horn. Slow tracking shot. 1080p, 9:16, 6 seconds.
+traffic hum, occasional car horn. Slow tracking shot.
 ```
+**Suggested settings:** 1080p · 9:16 · 6 s
 
 ---
 
@@ -43,8 +44,9 @@ sits across from her friend at a marble table, warm amber light from the
 window. She leans forward, smiling, and speaks — dialogue in French:
 "Tu as l'air fatigué ce matin, ça va?" No music, ambient café chatter
 and espresso machine hissing, occasional ceramic clink. Locked-off medium
-two-shot, eye level. 1080p, 16:9, 8 seconds.
+two-shot, eye level.
 ```
+**Suggested settings:** 1080p · 16:9 · 8 s
 
 **Technique notes:**
 - Dialogue in quotes triggers the lip-sync pathway
@@ -67,8 +69,9 @@ A vast Mongolian steppe at golden hour, amber light cutting low across
 the grassland. Wind sweeps through the tall grass in waves, a lone eagle
 circles far above. Helicopter aerial establishing shot sweeping left to
 right, gradual reveal of a distant mountain range. Soft orchestral
-ambient, wind through grass. 1080p, 16:9, 10 seconds.
+ambient, wind through grass.
 ```
+**Suggested settings:** 1080p · 16:9 · 10 s
 
 **Technique notes:**
 - No character anchor needed — environment IS the subject
@@ -91,8 +94,9 @@ face tight with exertion, jaw clenched. He breaks the finish tape with a
 forward chest thrust, arms swinging at maximum amplitude. The background —
 blurred track and audience — rushes past. Fast handheld tracking shot with
 slight shake matching the impact moment. No music, crowd roar building to
-a peak, finish-line PA announcement. 1080p, 16:9, 5 seconds.
+a peak, finish-line PA announcement.
 ```
+**Suggested settings:** 1080p · 16:9 · 5 s
 
 **Technique notes:**
 - Motion intensity explicitly named: "maximum amplitude" — the model reads intensity qualifiers
@@ -114,8 +118,9 @@ Dim workshop interior, 1920s. A glassblower shapes molten glass on a
 blowpipe, furnace light illuminating his face in deep amber and orange.
 Slow dolly-in from medium shot to close-up on his face as the glass bulb
 inflates. Hard light from the furnace mouth, deep shadows. Ambient:
-furnace hiss, low roar of fire, metal tapping. 1080p, 16:9, 8 seconds.
+furnace hiss, low roar of fire, metal tapping.
 ```
+**Suggested settings:** 1080p · 16:9 · 8 s
 
 **Technique notes:**
 - Single camera move (dolly-in only) — not stacked with any second cue
@@ -138,8 +143,9 @@ small characters ride a corn train through giant corn cobs and kernels.
 The scene is bathed in warm golden light, dreamlike quality. The train
 moves smoothly, its wheels shaped from perfectly formed kernels. Wide
 cinematic shot, slight crane up as the train rounds a bend, soft
-whimsical orchestral score. 1080p, 16:9, 6 seconds.
+whimsical orchestral score.
 ```
+**Suggested settings:** 1080p · 16:9 · 6 s
 
 **Technique notes:**
 - **Style keyword leads the prompt** — this sets the rendering mode before the model starts generating
@@ -172,12 +178,13 @@ Shot 3 (5–8s): Close-up, locked-off — the bouquet placed on the counter
 in front of a customer's hands, soft laughter from both, natural room
 tone, no music.
 ```
+**Suggested settings:** 1080p · 16:9 · 8 s (the shot timings must add up to this duration)
 
 **Technique notes:**
 - Protagonist described **once at top** — not repeated per shot (saves tokens, prevents drift)
 - Each shot independently prompted with its own camera direction and audio
 - Character consistency implied across all three beats by the protagonist anchor
-- Shot timing adds up to 8 seconds total
+- Shot timings add up to 8 seconds — set `duration` to 8 in the tool; the in-prompt shot ranges are blocking, not a duration setting
 - Audio evolves naturally across shots: music → footsteps → natural room tone
 - "No music" on Shot 3 is a deliberate choice that creates intimacy — stated explicitly
 
@@ -189,16 +196,17 @@ tone, no music.
 ```
 A [product name/description] on [surface], [ambient light description].
 [Specific motion: rotate/lift/open]. [Camera: close-up, movement direction].
-[Audio: product sounds, no music]. 1080p, 1:1, 5 seconds.
+[Audio: product sounds, no music].
 ```
+**Suggested settings:** 1080p · 1:1 · 5 s
 
 ### Talking Head (English)
 ```
 [Location, time of day]. [Subject description], [posture/gaze direction].
 [Subject] says — dialogue in English: "[line]" — EXACT, verbatim.
 [Audio: room tone description, no music]. Locked-off medium shot, eye level.
-1080p, 16:9, [duration]s.
 ```
+**Suggested settings:** 1080p · 16:9 · duration to fit the line
 
 ### Environment Reveal with Audio Arc
 ```
@@ -208,8 +216,8 @@ A [product name/description] on [surface], [ambient light description].
 [Lighting: direction, quality, temperature].
 [Audio: foreground foley], [midground action sounds], [background ambient].
 [Music: on/off + description if on].
-1080p, 16:9, [8–12]s.
 ```
+**Suggested settings:** 1080p · 16:9 · 8–12 s
 
 ### I2V Animation (Motion Only)
 ```
@@ -217,8 +225,8 @@ A [product name/description] on [surface], [ambient light description].
 [Camera: one cue, small scale].
 [Audio: foreground + midground + background].
 [No music / Music: description].
-[duration]s.
 ```
+**Suggested settings:** duration only — resolution and aspect follow the source image
 *Do not describe the image — it is already the first frame.*
 
 ### Video Edit (Surgical)
@@ -244,3 +252,4 @@ Run through this checklist before generating:
 - [ ] Have I avoided "cinematic," "epic," "masterpiece," and booru tags?
 - [ ] In I2V mode: am I only describing motion/camera/audio, not the image itself?
 - [ ] In video-edit mode: am I changing one element at a time and restating invariants twice?
+- [ ] Is the prompt text free of resolution, aspect ratio and duration? (Those go in the Suggested settings line, not the prompt.)

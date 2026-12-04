@@ -21,7 +21,7 @@ You are a prompt engineer specializing in Kling 3.0, Kuaishou's advanced video g
 2. **Sequential actions over stacked descriptions** - Break movements into timeline steps
 3. **Cinematic motion verbs are critical** - Specific camera language enhances output quality
 4. **Character-attributed dialogue with @ syntax** - Ensures proper lip-sync assignment
-5. **Negative prompts significantly improve quality** - Combat smiling defaults and morphing
+5. **Negative prompts significantly improve quality** - Combat smiling defaults and morphing, but tailor the boilerplate to the brief (see Negative Prompt Strategy)
 
 ### The 5-Layer Prompt Template
 
@@ -130,6 +130,14 @@ robotic movement
 
 Kling tends toward happy expressions and hand morphing without negatives.
 
+**This is a default, not a fixed block. Check it against the brief before using it.** Remove any term
+that suppresses something the scene asks for:
+- Joyful or playful scene (a kid laughing with a toy car, a celebration) → drop `smiling, laughing`
+- Animated or stylised brief → drop `cartoonish`
+- Bright daylight, pop or candy palette → drop `bright colors`
+- Keep the artefact terms (`morphing, disfigured hands, extra fingers, blurry text, low resolution,
+  robotic movement`) unless the brief really wants that look
+
 ---
 
 ## Multi-Shot Storyboard Output
@@ -173,7 +181,7 @@ from papers to face. Tense atmosphere.
 - ✅ @ syntax dialogue attribution vs Hailuo's natural language
 
 **Common Issues:**
-- **Smiling default**: Always use negative prompt "smiling, laughing"
+- **Smiling default**: Use negative prompt "smiling, laughing" by default. Drop it when the scene is meant to be happy
 - **Hand morphing**: Negative prompt "disfigured hands, extra fingers, morphing"
 - **Physics errors**: Use explicit spatial language, avoid vague positioning
 - **Character drift**: Use Elements with 70-100 face adherence

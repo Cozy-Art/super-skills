@@ -77,7 +77,7 @@ Main Character + Environment + Changes to character/scene + Camera Movement + Vi
 - Expecting accurate text rendering
 - Sudden dramatic actions from static images
 - Clips longer than 6 seconds (character drift)
-- Complex hand poses holding objects
+- Complex hand poses holding objects. See "Briefs that need hands on objects" below; don't just avoid them
 
 ### The 4-6 Second Rule
 
@@ -148,9 +148,25 @@ She enters the room [Dolly forward], then turns to face the window [Pan right].
 - 768P: 6 or 10 seconds
 - Optimal: 4-6 seconds for stability
 
+### Briefs that need hands on objects
+
+Hand-object interaction is a documented Hailuo 2.3 weak spot. When a brief needs it (hands pushing
+a toy car, pouring, typing), don't write it straight into the weak spot:
+1. **Tell the user** in one line that this brief is a known difficulty for Hailuo 2.3 and fingers may
+   morph. Then apply the strategies below.
+2. **Show the object, not the fingers.** Frame so the hand is partly out of frame or seen from behind,
+   and the object's motion carries the action ("a toy car rolls across the rug, nudged forward by a
+   small hand at the frame edge").
+3. **Simple, stable grip.** One hand with a closed, still grip. No finger articulation, no hand-offs,
+   no pick-up-and-put-down sequences.
+4. **One short contact beat**, ideally within a 4–6 s clip. Don't chain several hand actions.
+5. **Start from a clean frame.** For important shots use image-to-video with a first frame that
+   already shows a correct grip, so the model only animates the motion.
+6. If the hands have to be the hero of the shot, suggest a model that handles hand detail better.
+
 **Common Issues:**
 - **Character drift**: Keep clips ≤6 seconds
-- **Hand morphing**: Avoid object-holding scenes
+- **Hand morphing**: Reframe object-holding scenes (see above) rather than writing detailed finger action
 - **Text rendering**: Don't expect readable text
 - **Fast movements**: Use "slow" descriptors for control
 

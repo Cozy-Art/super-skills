@@ -138,7 +138,7 @@ Named assets defined in `happyhorse_elements` and referenced in the prompt with 
       "images": ["logo_black.png", "logo_white.png"]
     }
   ],
-  "prompt": "The @my_bag sits on a marble café table. A customer's hand reaches into frame to pick it up. The @my_brand_logo is visible on a receipt beside it. Soft window light from camera-left. Close-up product shot, slight dolly-in. Ambient café sounds, no music. 1080p, 16:9, 6 seconds."
+  "prompt": "The @my_bag sits on a marble café table. A customer's hand reaches into frame to pick it up. The @my_brand_logo is visible on a receipt beside it. Soft window light from camera-left. Close-up product shot, slight dolly-in. Ambient café sounds, no music."
 }
 ```
 

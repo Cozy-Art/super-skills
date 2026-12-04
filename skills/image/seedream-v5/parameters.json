@@ -324,11 +324,11 @@
       "when_to_use": [
         "Multi-subject scenes requiring precise placement",
         "Per-element color control for brand work",
-        "Commercial art direction with specific composition",
+        "Commercial art direction only when it is a multi-element layout (composition decides, not use case)",
         "Product flat lays with defined spatial arrangement"
       ],
       "when_not_to_use": [
-        "Single subject, creatively open prompts",
+        "Single subject, creatively open prompts — including single-subject commercial/advertising images",
         "When model freedom is desired",
         "Simple scenes that don't need positional control"
       ],

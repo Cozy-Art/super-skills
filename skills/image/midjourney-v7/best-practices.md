@@ -1,6 +1,6 @@
 # Midjourney v7 - Best Practices Guide
 
-> **⚠️ Output policy (2026-07-23, Skill v1.1):** Generated prompts are **pure descriptive prose with NO trailing `--` parameters** (no `--ar`, `--s`, `--q`, `--c`, `--sref`, `--oref`). The director controls aspect ratio and all Midjourney settings in their own environment. The parameter examples below are retained for reference/manual use only — do **not** reintroduce parameter appending into `SKILL.md`.
+> **⚠️ Output policy (2026-07-23, Skill v1.1):** Generated prompts are **pure descriptive prose with NO trailing `--` parameters** (no `--ar`, `--s`, `--q`, `--c`, `--sref`, `--oref`). The director controls aspect ratio and all Midjourney settings in their own environment. The parameter examples below are retained for reference/manual use only — do **not** reintroduce parameter appending into `SKILL.md`. They feed the separate **Suggested settings** line that follows each prompt (see SKILL.md → Output Format).
 
 ## Core Principle: Less is More
 
