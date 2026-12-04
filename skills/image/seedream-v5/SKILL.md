@@ -71,7 +71,7 @@ You are a prompt engineer specializing in ByteDance Seedream 5.0 Lite and Seedre
 - Per-subject positioning: `"position": "upper left"`, `"lower right third"`
 - Per-element HEX color control: `"color": "#FF006E"`
 - Mix JSON structure with natural language descriptions within fields
-- Use for: commercial art direction, product flat lays, UI mockups, brand layouts
+- Use for: multi-element layouts — product flat lays, UI mockups, poster/brand layouts (see the decision rule under Two Prompt Modes)
 
 ### HEX Color Control
 - Drop HEX codes with paired color names directly into prompts
@@ -135,8 +135,14 @@ settings the director sets in their own tool — they never appear in the prompt
 **Mode 1 — plain text (default).** Single-subject or creatively open prompts. Natural language
 following Subject > Setting > Style > Lighting > Technical.
 
-**Mode 2 — JSON structured.** Multi-subject scenes needing precise placement, per-element colour
-control, or commercial art direction. Supported by Seedream 5.0 Lite only.
+**Mode 2 — JSON structured.** Multi-subject scenes needing precise placement, or per-element colour
+control across several elements. Supported by Seedream 5.0 Lite only.
+
+**Deciding between them: composition first, use case second.** Ask these in order and stop at the first yes:
+1. Does the image need 3 or more subjects or elements placed in specific positions, or a specific HEX colour on more than one element? → **JSON**.
+2. Otherwise → **plain text**, whatever the use case.
+
+The use case alone never selects JSON. A single-subject fashion shot for a print advert has commercial intent but one subject, so it gets **plain text**. "Commercial art direction" means JSON only when the art direction is a multi-element layout (flat lay, poster grid, UI mockup).
 
 ```json
 {
