@@ -157,7 +157,8 @@
       "low resolution",
       "robotic movement"
     ],
-    "template": "smiling, laughing, cartoonish, bright colors, morphing, disfigured hands, extra fingers, blurry text, low resolution, robotic movement"
+    "template": "smiling, laughing, cartoonish, bright colors, morphing, disfigured hands, extra fingers, blurry text, low resolution, robotic movement",
+    "tailoring_rule": "The template is a default. Before using it, remove any term that suppresses what the brief asks for: drop smiling/laughing for joyful scenes, cartoonish for stylised or animated briefs, bright colors for bright or pop palettes. Keep the artefact terms."
   },
   
   "cinematic_terminology": {
