@@ -27,7 +27,7 @@ Position determines influence weight. Order elements accordingly:
 
 For complex or final-quality prompts, use this ordered structure — do not interleave:
 
-1. **Scene and timing** — where, when, and duration ("a sunlit Tokyo café, late morning, 8 seconds")
+1. **Scene and time of day** — where and when ("a sunlit Tokyo café, late morning"). Duration is a setting, not prompt text
 2. **Subject** — who/what, scale, pose, gaze, body framing
 3. **Action and motion** — what moves, how intensely
 4. **Camera** — movement, angle, shot size (one or two cues max)
@@ -45,6 +45,9 @@ For complex or final-quality prompts, use this ordered structure — do not inte
 - ❌ Vague boosters: "cinematic," "epic," "8K ultra-detailed," "masterpiece" — no effect, wasted tokens
 - ❌ 3+ camera cues stacked — conflicts average into generic motion
 - ❌ Describing the image in I2V mode — wastes tokens, creates text/image conflicts
+- ❌ Resolution, aspect ratio or duration in the prompt text (`1080p, 16:9, 8 seconds`) — these are the
+  `resolution`, `aspect_ratio` and `duration` API fields. Written into prose they waste tokens and can
+  contradict what the tool is actually set to. Put them in the Suggested settings line instead
 
 ## Quick-Start Templates
 
@@ -60,7 +63,7 @@ neon reflections on the pavement, slow tracking shot.
 
 ### T2V — Full Production (6 layers)
 ```
-[Location, time of day, duration].
+[Location, time of day].
 [Subject: scale, pose, gaze, framing].
 [Action: what moves, intensity].
 [Camera: one or two cues max].
@@ -95,6 +98,20 @@ Change only [X]. Keep [invariant A], [invariant B], [invariant C] exactly the sa
 [Restate the preserve list a second time — doubles its weight in the model.]
 Reference: [Image 1] [describe its role].
 ```
+
+## Output Format
+
+Return the prompt text first, then a separate **Suggested settings** line for the user to set in their
+tool — never inside the prompt:
+
+```
+[prompt text]
+```
+**Suggested settings:** resolution `1080p` · aspect_ratio `16:9` · duration `8` s
+
+- `duration` 3–15 s (default 5). For multi-shot prompts the in-prompt shot ranges must add up to it.
+- `aspect_ratio` applies to T2V only; I2V keeps the source image's ratio, so suggest duration alone.
+- Full enums and ceilings: [parameters.md](parameters.md).
 
 ## Three-Layer Audio Structure
 
