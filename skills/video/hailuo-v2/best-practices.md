@@ -245,7 +245,7 @@ His expression shifts from wistful nostalgia to a gentle, bittersweet smile.
 partial or out-of-frame hands, the object's motion carrying the action, one stable grip, one short beat,
 and an I2V first frame with a correct grip for important shots. Tell the user the brief is in a known
 weak spot. Example: "A small hand at the frame edge nudges a red toy car; the car rolls steadily across
-the wooden floor, camera low and tracking the car." 
+the wooden floor, camera low and tracking the car."
 
 ### Mistake 4: Expecting Text Rendering
 
