@@ -4,10 +4,11 @@ Agent Skills that teach a model how to write prompts for a specific image, video
 or world generation model — the syntax it actually parses, the parameters it actually exposes, and the
 traps that look like features.
 
-Each skill is researched against **first-party vendor documentation**. Where a widely repeated
-claim turned out to be wrong, the correction is recorded in that skill's `README.md` with the
-source. That file is the receipts, not filler — several of these models are surrounded by
-confident third-party guidance that is simply invented.
+Each skill is researched against **first-party vendor documentation**. Where research turned up a
+widely repeated claim that was wrong, or a question still open, the skill ships a `README.md`
+recording it with the source. Those files are the receipts, not filler: several of these models are
+surrounded by confident third-party guidance that is simply invented. Skills where no correction
+was needed don't have one.
 
 ## Video (19)
 
@@ -129,7 +130,7 @@ else to wire up. Full per-tool instructions are in the [root README](../README.m
 | `parameters.md` / `parameters.json` | The model's real API surface — enums, ceilings, defaults. |
 | `continuity-and-*.md` | How the model holds a character or a look across shots. |
 | `schema.json` | Structured-output shape, where the vendor documents one. |
-| `README.md` | Build notes: what was researched, what was corrected, what is still open. |
+| `README.md` | Build notes: what was researched, what was corrected, what is still open. Present where there was something to record. |
 
 Not every skill has every file — the shape follows what the vendor actually documents.
 
