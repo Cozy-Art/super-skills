@@ -297,7 +297,19 @@ These work. Positive description first, exclusions after.
 | Unpredictable gap in the video | Timeline gap between timestamp ranges | Keep intervals continuous |
 | Clay reference brings its own look | Elements to reference not scoped | State exactly which elements to take |
 | Poor continuity across an extension join | mp4 used | Use `mov` for both input and output |
-| Output softer than expected | 720p is the ceiling on 2.5 | Route elsewhere for 1080p/4K — see `README.md` |
+| Output softer than expected | 480p/720p tier, or Flash | Final on full 2.5 at 1080p/4K — ideally via Draft |
+| Draft final errors | Prompt or inputs resent with the `draft_task` | Send only the Draft ID + resolution and the re-settable fields |
+| Eyes glow unnaturally | Emotion written as eye effects | Restrained expression wording; top-priority "normal human eyes, no glowing eyes" |
+| Characters swap between shots | Reference order vs appearance order | Upload character assets in order of first appearance |
+| Subtitles appear | Reference video has subtitles, or dialogue words repeated | Subtitle-free references; don't repeat the line; "No subtitles." |
+| Music persists despite "No BGM" | Single negative not enough | List music-related terms, repeat the constraint at start and end, or strip in post |
+| On-screen text misspelled | Text described loosely | Spell letters out in sequence, or supply the text as an image |
+| Edit returns a different length | Input frame count | Use Reference mode, or make the input 8n+1 frames |
+| Fingerprint-like textures | Reference larger than output | Resize references to no larger than the output resolution |
+| Rippling, watery audio | Water, wave or echo wording | Remove those words |
+| HTTP 400 on a JPG | Pixel format | Convert with ffmpeg `-pix_fmt yuvj420p`, or use PNG |
+| 2.0 look lost on 2.5 | 2.5's aesthetic differs | Extend the 2.0 clip with 2.5 and `mov` output |
+| Complex task fails | Too much in one request | Split into several simpler passes |
 
 ---
 
@@ -306,8 +318,10 @@ These work. Positive description first, exclusions after.
 **Change one section at a time.** The structure makes this cheap — if shot four is wrong, revise shot
 four.
 
-**Iterate at 480p.** There is no draft mode on any Seedance model, so the low resolution tier is the
-cheap loop.
+**Iterate cheap, finish once.** Block shots on **Flash** at 480p/720p — about twice as fast per vendor
+reports. For a shot that must keep its exact take at finishing resolution, use full 2.5's **Draft**:
+480p draft → approve → finalize at 1080p or 4K from the Draft ID. Flash → full is a fresh generation, not
+a re-render.
 
 **Test reference bindings short first.** Confirm identities land correctly on a short generation before
 committing to 30 seconds with a dozen references.

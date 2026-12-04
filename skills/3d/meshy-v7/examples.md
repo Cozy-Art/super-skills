@@ -1,182 +1,128 @@
-# Meshy 7.1 — Annotated Examples
+# Meshy 7.1 — Examples
 
-Every example is two-part: **prompt(s)** + **suggested settings**. Settings never appear in prompt text. Geometry and texture prompts are separate blocks.
-
----
-
-## 1. Simple Prop
-
-```
-A medieval wooden treasure chest, compact rectangular silhouette with a domed
-lid, thick oak planks with raised forged-iron bands and a large padlock on the
-front, grounded fantasy realism, single unified object.
-```
-**Settings:** `text-to-3d preview → refine · ai_model: meshy-7.1 · geometry_resolution: standard · texture_resolution: 2k · target_formats: [glb]`
-
-**Technique:** subject → silhouette → countable features → construction that affects shape → one style → technical intent. No scene, no lighting.
+Untested. **API v2** (`POST https://api.meshy.ai/openapi/v2/<endpoint>`) unless marked.
 
 ---
 
-## 2. Hero Prop with Separate Texture Prompt
+## 1. Simple prop (text, one call)
 
-Geometry prompt:
+```json
+// /text-to-3d
+{ "prompt": "A weathered wooden treasure chest with brass hinges and a rounded lid, stylized game asset, single object, no base",
+  "ai_model": "latest",
+  "texture_model": "meshy-7",
+  "texture_prompt": "worn oak planks, tarnished brass fittings, hand-painted stylized look",
+  "enable_pbr": true, "texture_resolution": "2k",
+  "target_formats": ["glb"] }
 ```
-A deep-sea research drone, flattened oval hull, four short protected thrusters,
-a front panoramic sensor dome and two folded manipulator arms, robust
-industrial proportions, hard-surface science-fiction design, single watertight
-vehicle asset.
-```
-Texture prompt:
-```
-Matte safety-yellow marine paint over aluminium, dark navy rubber seals, white
-serial markings on the hull sides, salt deposits around seams, chipped edges
-exposing bare metal, moderate roughness.
-```
-**Settings:** `preview: geometry_resolution: 4k · should_remesh: false → refine: enable_pbr: true · texture_resolution: 4k · target_formats: [glb, fbx]`
-
-**Technique:** shape and surface split so paint and weathering don't eat the geometry budget. 4K geometry because panel seams and thruster grilles must be real geometry for close-ups.
+30 credits.
 
 ---
 
-## 3. Rig-Ready Character
+## 2. Character for rigging (text)
 
-```
-A full-body desert courier android, slim humanoid proportions, rounded helmet
-with one horizontal amber visor, compact backpack integrated into the torso,
-sand-worn painted aluminium plates over dark rubber joints, clean retro-futurist
-game art, symmetrical A-pose, separated arms and legs, rig-ready.
-```
-**Settings:** `text-to-3d preview → refine · ai_model: meshy-7.1 · pose_mode: a-pose · geometry_resolution: 2k · texture_resolution: 2k · then remesh ≤300k → rigging height_meters: 1.8`
-
-**Technique:** pose set by field **and** echoed in text; backpack "integrated" so it doesn't float; no handheld items to fuse with fingers.
-
----
-
-## 4. Stylized Character
-
-```
-A cheerful red-panda alchemist, oversized round head, short sturdy limbs, large
-striped tail, round brass goggles pushed up on the forehead, soft carved-wood
-appearance, whimsical stylized game character, T-pose, clean readable
-silhouette.
-```
-**Settings:** `text-to-3d preview → refine · pose_mode: t-pose · geometry_resolution: standard · texture_resolution: 2k`
-
-**Technique:** shape language ("oversized", "sturdy") carries the style. The potion-bottle belt was removed — loose small accessories float. Make them separate props.
-
----
-
-## 5. Environment Module
-
-```
-A single ancient jungle temple gateway, broad stepped basalt arch on two thick
-square pillars, shallow carved sun symbols across the lintel, cracked stone
-edges softened by thick moss pads, weathered archaeological realism, modular
-environment asset, solid unified construction.
-```
-**Settings:** `text-to-3d preview → refine · geometry_resolution: 2k · enable_pbr: true · texture_resolution: 4k · target_formats: [glb]`
-
-**Technique:** one module, not "a jungle temple scene". Moss as thick pads (volume), not hanging roots or vines (thin strands fail).
-
----
-
-## 6. Display Sculpture (static pose)
-
-```
-A cybernetic samurai captured at the end of a downward sword strike, wide
-grounded stance, torso twisted slightly left, both armoured hands gripping a
-thick katana angled toward the base, layered ceramic armour over black
-mechanical joints, dynamic collectible-statue composition, sturdy connected
-forms on an integrated round base.
-```
-**Settings:** `text-to-3d preview → refine · geometry_resolution: 4k · pose_mode: "" · texture_resolution: 4k · target_formats: [glb, stl]`
-
-**Technique:** display mesh, so dynamic pose is fine — but connected forms and a base keep it printable. For an animatable version, make an A-pose master and animate the strike instead.
-
----
-
-## 7. Multi-View Rebuild (exact asymmetric prop)
-
-No geometry prompt — the views carry shape. Optional texture prompt:
-```
-Worn olive-green canvas, tan leather straps with brass buckles, faded white
-stencil number on the front flap, frayed edges, matte finish.
+```json
+// /text-to-3d
+{ "prompt": "A stocky dwarf blacksmith wearing a leather apron and heavy boots, braided beard, stylized fantasy game art, roughly 1.4 meters tall, single character, no props",
+  "ai_model": "latest", "pose_mode": "a-pose",
+  "texture_model": "meshy-7", "enable_pbr": true, "texture_resolution": "2k",
+  "target_formats": ["glb", "fbx"] }
 ```
 ```json
-{
-  "image_urls": ["https://example.com/front.png", "https://example.com/left.png", "https://example.com/back.png", "https://example.com/right.png"],
-  "ai_model": "meshy-7.1",
-  "geometry_resolution": "2k",
-  "should_texture": true,
-  "texture_prompt": "Worn olive-green canvas, tan leather straps with brass buckles, faded white stencil number on the front flap, frayed edges, matte finish.",
-  "enable_pbr": true,
-  "texture_resolution": "4k",
+// /rigging/check  →  /rigging
+{ "input_task_id": "<id>", "height_meters": 1.4,
+  "skeleton_template": "mixamo", "include_fingers": true }
+```
+
+---
+
+## 3. Game-ready environment piece
+
+```json
+// /text-to-3d (Text to 3D still reads model_type)
+{ "prompt": "A small stone cottage, medieval European style, thatched roof, single-story scale, game-ready, clean edges, minimal geometry",
+  "model_type": "smart-topology", "ai_model": "meshy-t2.5",
+  "target_polycount": 8000,
+  "texture_model": "meshy-7", "enable_pbr": true }
+```
+
+---
+
+## 4. Hero prop from concept art (max detail)
+
+```json
+// /image-to-3d
+{ "image_url": "<front concept, plain background>",
+  "ai_model": "meshy-7.1", "geometry_resolution": "4k",
+  "texture_model": "meshy-7", "enable_pbr": true, "texture_resolution": "4k",
   "image_enhancement": false,
-  "target_formats": ["glb", "fbx"]
-}
+  "target_formats": ["glb", "fbx"] }
 ```
-**Settings:** `multi-image-to-3d · front view first · geometry_resolution: 2k (4k not available) · image_enhancement: false (clean renders)`
-
-**Technique:** same pose, scale and light in every view; front first. `4k` would error here.
+30 + 5 = 35 credits.
 
 ---
 
-## 8. Retexture Variant Set (one mesh, three factions)
+## 5. Multi-view character
 
-```
-Faction skin: polished royal-blue enamel armour plates, gold filigree trim on
-plate edges, white leather straps, light scuffs on raised edges, satin finish.
-```
-```
-Faction skin: blackened iron armour plates, dull red cloth wraps, bone-white
-rivets, heavy rust in crevices and soot on lower plates, rough matte finish.
-```
-```
-Faction skin: verdigris bronze armour plates, mossy green cloth wraps, pale
-stone inlays, patina pooled in recesses, worn bright highlights, semi-matte.
-```
-**Settings:** `retexture · input_task_id: <master refine task> · enable_original_uv: true · enable_pbr: true · texture_resolution: 2k · ai_model: meshy-7`
-
-**Technique:** identical sentence structure, only material/palette nouns swapped → variants read as one family. Original UVs keep texel density consistent. Retexture runs on Meshy 7 (`latest` there = 7).
-
----
-
-## 9. Game-Ready Prop Kit Item (Smart Topology)
-
-```
-A wooden market crate stacked with three cabbages, chunky slatted box with
-corner posts, cabbages resting securely inside, chunky hand-sculpted stylized
-fantasy, soft bevelled edges, slightly exaggerated proportions, single unified
-object, game-ready.
-```
-**Settings:** `text-to-3d preview → refine · model_type: smart-topology · ai_model: meshy-t2.5 · target_polycount: 4000 · topology: triangle · texture_resolution: 2k`
-
-**Technique:** the last sentence is the kit's verbatim style lock block. Smart Topology gives clean low-poly triangles from the start; `quad` would error here.
-
----
-
-## 10. Motion Pipeline (character → rig → custom clip)
-
-Geometry prompt:
-```
-A full-body armoured parkour courier, athletic human proportions, flexible
-segmented chest armour, reinforced knee pads, compact helmet and lightweight
-boots, practical near-future design, neutral A-pose, separated arms and legs,
-rig-ready.
-```
-Text to Motion prompt:
-```
-The character sprints forward for two steps, plants the left foot, vaults over
-a waist-high obstacle with both hands, lands softly on bent knees, and regains a
-balanced running stance.
-```
 ```json
-{ "prompt": "The character sprints forward for two steps, plants the left foot, vaults over a waist-high obstacle with both hands, lands softly on bent knees, and regains a balanced running stance.", "mode": "prime", "duration": 4.5 }
+// /multi-image-to-3d
+{ "image_urls": ["<front>", "<side>", "<back>", "<three-quarter>"],
+  "ai_model": "latest", "geometry_resolution": "2k", "pose_mode": "a-pose",
+  "texture_model": "meshy-7",
+  "texture_image_urls": ["<front color ref>", "<back color ref>"],
+  "enable_pbr": true, "texture_resolution": "4k" }
 ```
-Then:
-```json
-{ "rig_task_id": "<rigging task id>", "motion_task_id": "<text-to-motion task id>", "post_process": { "operation_type": "change_fps", "fps": 24 } }
-```
-**Settings:** `text-to-3d preview (pose_mode: a-pose) → refine → remesh ≤300k → rigging → text-to-motion prime 4.5 s → animations change_fps 24`
 
-**Technique:** motion prompt = sequence + mechanics + end state, no camera. Camera moves ("low side-tracking, 35mm") are authored in the renderer. Apply the clip within 3 days of the motion task.
+---
+
+## 6. Stylized matched set with N1 (per prop)
+
+```json
+// /retexture
+{ "input_task_id": "<untextured mesh>",
+  "texture_model": "meshy-n1",
+  "texture_image_url": "<shared style frame>",
+  "uv_mode": "preserve" }
+```
+10 credits each; 2K base color, no PBR, no text.
+
+---
+
+## 7. Walking quadruped
+
+Image to 3D from a clean side view (no `pose_mode`) → Rigging Check →
+```json
+// /rigging
+{ "input_task_id": "<id>", "animation_type": "quadruped", "height_meters": 0.9 }
+```
+→ `/animations` with a quadruped `action_id` from `GET /animations/library` (`rig_type: quadruped`).
+
+---
+
+## 8. Mood variant without new geometry
+
+```json
+// /retexture
+{ "input_task_id": "<approved mesh>",
+  "texture_model": "meshy-7",
+  "texture_prompt": "rain-soaked neon noir, wet asphalt sheen, chipped teal paint, cinematic grime",
+  "enable_pbr": true, "texture_resolution": "4k",
+  "uv_mode": "preserve" }
+```
+
+---
+
+## 9. Model Edit (shape change, no regeneration)
+
+```json
+// /model-edit
+{ "input_task_id": "<untextured 7.1 image-to-3d task, standard or 2k>",
+  "prompt": "Make the helmet's visor taller and add two short horns on top." }
+```
+20 credits; returns an untextured GLB — then Retexture.
+
+---
+
+## v1 fallback (until Mar 15, 2027)
+
+Text: `{"mode":"preview", "prompt":"…", "ai_model":"latest"}` then `{"mode":"refine", "preview_task_id":"<id>", "enable_pbr":true, "texture_prompt":"…"}`. Retexture: `ai_model`, `text_style_prompt` / `image_style_url`, `enable_original_uv: true`. Rigging default skeleton `meshyrig`.

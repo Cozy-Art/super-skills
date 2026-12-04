@@ -1,98 +1,58 @@
-# Meshy 7.1 — Continuity & References
+# Meshy 7.1 — Continuity and References
 
-Meshy has no seed, no latent lock and no character-ID system. **Continuity is carried by task IDs (while retained) and by the files you keep.** Regenerating from the same prompt gives a new object every time; the downloaded GLB is the source of truth.
+## Reference types
 
-## 1. Housekeeping That Makes Continuity Possible
-
-- API assets are deleted after **3 days** (non-Enterprise). Download every approved stage on `SUCCEEDED`.
-- Never store signed URLs as references — they expire. Chain with `input_task_id` / `preview_task_id` inside the window; after it, upload your local copy as `model_url`.
-- Keep a library per asset: `concept/`, `views/`, `mesh-master/` (un-remeshed GLB), `mesh-game/` (remeshed), `textures/vN/`, `rig/`, `anim/`, plus a `manifest.json` recording prompt, texture prompt, task IDs, `ai_model`, `geometry_resolution`, `texture_resolution`, polycount.
-- Pin `ai_model: "meshy-7.1"` for an entire library. `latest` can move under you.
-
-## 2. Task-ID Chains
-
-| From | To | Field |
+| Reference | How | Notes |
 |---|---|---|
-| Text to Image / Image to Image (API, one image) | Image to 3D | `input_task_id` |
-| Text/Image to Image Multi-View (API) | Multi-Image to 3D | `input_task_id` |
-| Text to 3D preview | Text to 3D refine | `preview_task_id` (omit `ai_model` to inherit) |
-| Preview / refine / Image to 3D / Remesh | Retexture | `input_task_id` |
-| Preview / refine / Image to 3D / Retexture | Remesh | `input_task_id` |
-| Any textured humanoid task (≤300k faces) | Rigging | `input_task_id` |
-| Rigging | Animation | `rig_task_id` |
-| Text to Motion | Animation | `motion_task_id` (within 3 days) |
+| Single shape | `image_url` / `input_task_id` (Image to 3D) | main lever |
+| Multi-view shape | `image_urls` 1–4, front first | fixes backs |
+| Generated concept | `input_task_id` from Meshy Text to Image (e.g. with `generate_multi_view`, `pose_mode`) | 2D → views → 3D without re-uploading |
+| Texture (single) | `texture_image_url` | may not fit if shapes differ |
+| Texture (views) | `texture_image_urls` 1–4 (Multi-Image) | independent of geometry images |
+| Texture (words) | `texture_prompt` ≤800 | not N1 |
+| Shape edit | Model Edit `prompt` + `selection_face_indices` + `reference_image_urls` ≤5 | |
+| Seed | none on Meshy's API (Fal returns one) | consistency comes from reusing references |
 
-Texturing never regenerates the mesh — refine and retexture are the safe way to change a look without losing shape.
+## Matched sets and series
 
-## 3. Canonical Asset Master Protocol
+1. Lock a 2D turnaround first (front/side/back, A-pose for characters); reuse those exact images for every rerun.
+2. Geometry untextured first; approve shape.
+3. Fix shape with **Model Edit** rather than rerolling (untextured standard/2k sources only).
+4. Texture all pieces with Retexture using one style image (or one `texture_prompt`) and `uv_mode: "preserve"`.
+5. Remesh / Convert / Resize from `input_task_id` for LODs and formats — never regenerate.
+6. Hold `ai_model`, `texture_model`, `texture_resolution`, `enable_pbr`, polycount and `skeleton_template` constant across the set.
 
-1. Explore shapes with Text to 3D preview at `standard` (or a 2D concept → Image to 3D).
-2. Pick one. That GLB is **mesh master v1** — never remesh or overwrite it.
-3. For anything that must be rebuilt or matched later, make a **reference sheet**: front, side, back (and three-quarter) at the same scale, pose and lighting, plain background.
-4. Rebuild or upgrade from that sheet with Multi-Image to 3D (image 1 = front) at `2k`.
-5. Texture once (refine or retexture), save as **texture v1**. Variants become texture v2, v3 on the same mesh.
+Per-asset record: references (order), prompt, ids, geometry/texture settings, task ids for each step, credits, stored files.
 
-## 4. Consistent Asset Libraries (props, kits, sets)
+## Rigging and animation
 
-Generate each item as its own task, but lock everything that defines "the same set":
+- Rigging Check (1 credit) → tells you if it can rig and which `animation_type`.
+- Bipeds: `skeleton_template` matched to your engine (`mixamo`, `ue5_mannequin`, …), `include_fingers` if hands matter. v2 default `mixamo` (28 bones, meters); v1 default `meshyrig` (24 bones, cm).
+- Quadrupeds: `animation_type: "quadruped"`; any quadruped clip fits any quadruped rig; library lists `rig_type`.
+- Animations: up to 10 `action_ids` per request merged in order; Text to Motion clips (biped) via `motion_task_id`; `post_process` for fps, USDZ, armature.
+- Model must face +Z; textured humanoid ≤300k faces; send `height_meters` (no v2 default).
+- No camera, timecode or beat sync — timing lives in your editor.
 
-**Style lock block** — paste verbatim at the end of every geometry prompt in the set:
-```
-STYLE: chunky hand-sculpted stylized fantasy, soft bevelled edges, slightly
-exaggerated proportions, single unified object, game-ready.
-```
+## Exports
 
-**Texture lock block** — verbatim in every texture/retexture prompt:
-```
-Hand-painted stylized texture, warm desaturated palette of #7A5C3E oak,
-#3E4A52 slate iron and #C9A24B brass, soft painted edge highlights,
-light grime in crevices, matte finish.
-```
+GLB, FBX, OBJ (+MTL), USDZ (meters since Oct 12, 2026 — drop old ×3.28 fixes), STL, 3MF; `blend` via Remesh/Convert. v2 returns GLB only unless `target_formats` lists more.
 
-**Technical lock** — identical settings across the set:
-- Same `ai_model`, `geometry_resolution`, `texture_resolution`, `enable_pbr`.
-- Same topology route: all Smart Topology `meshy-t2.5`, or all Remesh with the same `topology` and a per-class polycount budget (e.g. small props 3k, medium 8k, hero 20k).
-- Same scale convention: `auto_size: true` with `origin_at: "bottom"`, or resize every asset in the DCC to a measured reference. Mixed approaches give mismatched scale.
-- Retexture with `enable_original_uv: true` so UVs (and texel density) stay stable across skins.
+## Migration checklists
 
-**Anchor piece:** generate and approve one hero item first; use its render as `image_style_url` (or its texture image as `texture_image_url`) for the rest of the set.
+### Meshy 7 → 7.1 (before Dec 31, 2026)
+1. `ai_model: meshy-7` → `meshy-7.1` / `latest` on Text preview, Image, Multi-Image (same params, cost).
+2. Keep `meshy-7` where it means texture.
+3. `ultra_mode` → `geometry_resolution: "2k"`; new `"4k"` (single image/text).
+4. `hd_texture` → `texture_resolution`; add a `texture_model` choice.
+5. Drop `symmetry_mode`, `art_style`, `is_a_t_pose` (→ `pose_mode`), `surface_mode`, `lowpoly`, `meshy-t1`.
+6. Remember `should_remesh` is false on 7.1; `remove_lighting` does nothing on 7.1.
 
-Only vary the subject phrase between prompts. If a set item drifts, fix the subject words — never the lock blocks.
-
-## 5. Variants of One Asset
-
-| Want | Do |
-|---|---|
-| Colourway / faction skin | Retexture master with new `text_style_prompt`, `enable_original_uv: true` |
-| Damaged / worn version | Retexture with wear brief; for geometric damage, new preview from a damaged-concept image |
-| LOD chain | Remesh the master at descending `target_polycount` (e.g. 20k / 8k / 2k) — same source each time, not chained |
-| Print version | Repair Printability on the master; export `stl`/`3mf` |
-
-## 6. Character Continuity Pipeline
-
-1. **Character sheet** (2D): front, side, back; A-pose; neutral light; fixed costume and proportions.
-2. **Mesh:** Multi-Image to 3D, `pose_mode: "a-pose"`, `2k`, textured.
-3. **Lock:** save mesh + textures as character v1. Don't regenerate the character per shot.
-4. **Optimize:** Remesh to ≤300k faces (game: much lower) — keep the pre-remesh GLB.
-5. **Rig once:** Rigging with accurate `height_meters`; face +Z.
-6. **Animate:** preset `action_ids` (≤10 per file) and/or Text to Motion clips via `motion_task_id`; `change_fps` to match your timeline (24/25/30/60).
-7. **Wardrobe/skin variants:** retexture the same mesh before rigging, or keep rig and swap textures in the engine.
-
-For a cast, apply the style lock block and identical settings to every character so they read as one world.
-
-## 7. Multi-Shot / Film Use
-
-Meshy produces assets, not shots. For a sequence: import the same mesh, rig, texture version and motion clips into every shot in Blender/Unreal/Unity/Maya; stage cameras, lenses, lights and timing there. Version explicitly — `char_ivy_mesh_v1 · tex_v3 · rig_v1 · motion_<task id> · shot_012`.
-
-## 8. When Continuity Breaks
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| Re-running prompt gives a different object | No seed | Keep the GLB; chain task IDs |
-| Set items look like different games | Style words differ | Verbatim lock blocks, one anchor `image_style_url` |
-| Props at random scales | Mixed sizing | One scale convention for the set |
-| Texture density varies | Different UVs per skin | `enable_original_uv: true` on retexture |
-| Back of character invented differently each time | Single front image | Multi-view sheet |
-| Refine changed the model family | `ai_model` set on refine | Omit it to inherit |
-| Chain broke after a weekend | 3-day retention | Re-upload local copy as `model_url` |
-| Multi-view result muddled | One inconsistent view | Drop it; 3 good views > 4 mixed |
+### API v1 → v2 (before Mar 15, 2027)
+1. Base URL `/openapi/v2/`; read `id` from create; poll `/openapi/v2/tasks/{id}`; results in `output`.
+2. Add `texture_model` to every textured job and every Retexture.
+3. Text to 3D: drop `mode` / `preview_task_id`; one call.
+4. Image to 3D Smart Topology: `ai_model: meshy-t2.5` (no `model_type`).
+5. Retexture renames: `text_style_prompt` → `texture_prompt`, `image_style_url` → `texture_image_url`, `ai_model` → `texture_model`, `enable_original_uv` → `uv_mode`.
+6. Set `target_formats` if you need more than GLB.
+7. Rigging: send `height_meters` and an explicit `skeleton_template`; check bone count/units.
+8. Remove every deprecated field — v2 rejects unknown params.

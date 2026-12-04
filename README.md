@@ -8,9 +8,9 @@ Skills are a practical way to keep tooling and conventions consistent across rep
 
 ## What's here
 
-### [Model prompting skills](skills/) — 19 video, 21 image, 7 audio, 2 3D and 1 world model
+### [Model prompting skills](skills/) — 19 video, 26 image, 12 audio, 6 3D and 1 world model
 
-Prompt-generation skills for Veo 3.1, Sora 2, Kling 3.0, Seedance, LTX-2.3, MiniMax H3, FLUX 3 Video, Kling 4, Grok Imagine Video 1.5 Lite and ten more video models—plus Midjourney V8, FLUX 3 Image, Nano Banana 2.1, GPT Image 2, Gemini 3 Pro Image, Recraft V4, Magnific One, Ideogram 3.0, Seedream, Qwen-Image and eleven more on the image side. Audio covers ElevenLabs v4, Fish Audio, Drama 3, Grok Voice 3, Suno v6, Sonilo and YuE2; 3D covers Meshy 7.1 and Tripo P1; World covers World Labs Atlas. Each one teaches the syntax a given model actually parses, the parameters it actually exposes, and the traps that look like features.
+Prompt-generation skills for Veo 3.1, Sora 2, Kling 3.0, Seedance, LTX-2.3, MiniMax H3, FLUX 3 Video, Kling 4, Grok Imagine Video 1.5 Lite and ten more video models—plus Midjourney V8, FLUX 3 Image, Nano Banana 2.1, GPT Image 2.6 and 2, Gemini 3 Pro Image, Recraft V4, Magnific One, Ideogram 4.6, 4.5 and 3.0, MiniMax H3-Image, Seedream 5.5 and earlier, Qwen-Image and eleven more on the image side. Audio covers ElevenLabs v4, Fish Audio, Drama 3, ZONOS3-Mini, Seed-TTS 3.0, Seed Audio 1.5, Grok Voice 3, Suno v6, MiniMax Music 3.0, Lyria 3.5, Sonilo and YuE2; 3D covers Meshy 7.1, Tripo P2 and P1, Rodin Gen-2.5, Hy3D 3.6 and Hi3D; World covers World Labs Atlas. Each one teaches the syntax a given model actually parses, the parameters it actually exposes, and the traps that look like features.
 
 They are researched against **first-party vendor documentation**. Where a widely repeated claim turned out to be wrong, the correction is recorded with its source in that skill's build notes—because several of these models are surrounded by confident third-party guidance that is simply invented.
 
@@ -55,7 +55,7 @@ One catch shapes everything: **Claude Code and Codex only look one level deep.**
 
 ```bash
 ./scripts/install.sh veo-v3              # one skill, available in every project
-./scripts/install.sh --all               # all 53
+./scripts/install.sh --all               # all 67
 ./scripts/install.sh veo-v3 --claude-code-project   # this repo only
 ```
 

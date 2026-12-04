@@ -18,7 +18,7 @@ confident third-party guidance that is simply invented.
 | [`kling-v4`](video/kling-v4) | Kling 4 | Kuaishou |
 | [`kling-v3`](video/kling-v3) | Kling 3.0 | Kuaishou |
 | [`seedance-v2`](video/seedance-v2) | Seedance 2.0 | ByteDance |
-| [`seedance-v2-5`](video/seedance-v2-5) | Seedance 2.5 | ByteDance |
+| [`seedance-v2-5`](video/seedance-v2-5) | Seedance 2.5 + 2.5 Flash | ByteDance |
 | [`ltx-v2-3`](video/ltx-v2-3) | LTX-2.3 Fast & Pro | Lightricks |
 | [`ltx-v2`](video/ltx-v2) | LTX-2 Fast & Pro | Lightricks |
 | [`minimax-h3`](video/minimax-h3) | MiniMax H3 | MiniMax |
@@ -33,20 +33,25 @@ confident third-party guidance that is simply invented.
 | [`wan-v2`](video/wan-v2) | WAN 2.5 | Alibaba |
 | [`happyhorse-v1`](video/happyhorse-v1) | HappyHorse 1.0 | HappyHorse |
 
-## Image (21)
+## Image (26)
 
 | Skill | Model | Vendor |
 |---|---|---|
 | [`midjourney-v8`](image/midjourney-v8) | Midjourney V8 (8.1 / 8.2) | Midjourney |
 | [`midjourney-v7`](image/midjourney-v7) | Midjourney v7 | Midjourney |
+| [`gpt-image-v2-6`](image/gpt-image-v2-6) | GPT-Image 2.6 (Flare + Sunburst) | OpenAI |
 | [`gpt-image-v2`](image/gpt-image-v2) | GPT Image 2 | OpenAI |
 | [`nano-banana-v2-1`](image/nano-banana-v2-1) | Nano Banana 2.1 | Google |
 | [`gemini-v3-pro`](image/gemini-v3-pro) | Gemini 3 Pro Image (Nano Banana Pro) | Google |
 | [`flux-v3`](image/flux-v3) | FLUX 3 Image | Black Forest Labs |
 | [`flux-v2`](image/flux-v2) | FLUX.2 (Pro, Max, Flex, Klein, Kontext) | Black Forest Labs |
+| [`ideogram-v4-6`](image/ideogram-v4-6) | Ideogram 4.6 | Ideogram |
+| [`ideogram-v4-5`](image/ideogram-v4-5) | Ideogram 4.5 | Ideogram |
 | [`ideogram-v3`](image/ideogram-v3) | Ideogram 3.0 | Ideogram |
+| [`seedream-v5-5`](image/seedream-v5-5) | Seedream 5.5 | ByteDance |
 | [`seedream-v5`](image/seedream-v5) | Seedream 5.0 Lite | ByteDance |
 | [`seedream-v4`](image/seedream-v4) | Seedream 4.5 | ByteDance |
+| [`minimax-h3-image`](image/minimax-h3-image) | MiniMax H3-Image | MiniMax |
 | [`qwen-image-v3`](image/qwen-image-v3) | Qwen-Image 3.0 | Alibaba |
 | [`qwen-image-v2-1`](image/qwen-image-v2-1) | Qwen-Image 2.1 | Alibaba |
 | [`qwen-image-v2`](image/qwen-image-v2) | Qwen-Image 2.0 | Alibaba |
@@ -59,24 +64,33 @@ confident third-party guidance that is simply invented.
 | [`recraft-v4`](image/recraft-v4) | Recraft V4 / V4.1 | Recraft |
 | [`magnific-one-v1`](image/magnific-one-v1) | Magnific One | Magnific |
 
-## Audio (7)
+## Audio (12)
 
 | Skill | Model | Vendor |
 |---|---|---|
 | [`elevenlabs-v4`](audio/elevenlabs-v4) | Eleven v4 / v4 Turbo (speech + dialogue) | ElevenLabs |
 | [`fish-audio-v2`](audio/fish-audio-v2) | Fish Audio S2.1-Pro + Drama 3 | Fish Audio |
 | [`drama-v3`](audio/drama-v3) | Fish Audio Drama 3 (dedicated: scenes, revision, open checkpoint) | Fish Audio |
+| [`zonos3-mini`](audio/zonos3-mini) | ZONOS3-Mini (open-weight TTS + voice cloning) | Zyphra |
+| [`seed-tts-v3`](audio/seed-tts-v3) | Seed-TTS 3.0 (tagged TTS + cross-lingual cloning) | ByteDance |
+| [`seed-audio-v1-5`](audio/seed-audio-v1-5) | Seed Audio 1.5 (scene audio, dubbing, translation, stems) | ByteDance |
 | [`grok-voice-v3`](audio/grok-voice-v3) | Grok Voice 3.0 (real-time voice agents) | xAI |
 | [`suno-v6`](audio/suno-v6) | Suno v6 (v6 / wild / mini) | Suno |
+| [`minimax-music-v3`](audio/minimax-music-v3) | MiniMax Music 3.0 (songs + instrumentals, open weights) | MiniMax |
+| [`lyria-v3-5`](audio/lyria-v3-5) | Lyria 3.5 (songs + score cues) | Google DeepMind |
 | [`sonilo-v1-1`](audio/sonilo-v1-1) | Sonilo v1.1 + Sound Effects 1.0 | Sonilo |
 | [`yue-v2`](audio/yue-v2) | YuE2 (lyrics-to-song, open weights) | M-A-P |
 
-## 3D (2)
+## 3D (6)
 
 | Skill | Model | Vendor |
 |---|---|---|
-| [`meshy-v7`](3d/meshy-v7) | Meshy 7.1 | Meshy |
+| [`meshy-v7`](3d/meshy-v7) | Meshy 7.1 + N1 texture, API v2 | Meshy |
+| [`tripo-p2`](3d/tripo-p2) | Tripo Smart Mesh P2.0 (native quads) | Tripo |
 | [`tripo-p1`](3d/tripo-p1) | Tripo Smart Mesh P1.0 | Tripo |
+| [`rodin-v2-5`](3d/rodin-v2-5) | Rodin Gen-2.5 + Rigging, BANG, PolyGen | Hyper3D (Deemos) |
+| [`hy3d-v3-6`](3d/hy3d-v3-6) | Hy3D 3.6 (2M faces, 8K PBR) | Tencent Hunyuan |
+| [`hi3d-v1`](3d/hi3d-v1) | Hi3D v1.0 (open-weights geometry refiner) | Hi3D |
 
 ## World (1)
 
