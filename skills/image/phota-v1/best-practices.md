@@ -289,7 +289,7 @@ Photoreal, period-appropriate color rendering.
 **Use Seedream/Grok/Mystic when:**
 - Creating fictional characters (no real person)
 - Landscapes, products, environments (no identity preservation needed)
-- Abstract or fantasy art
+- Abstract or fantasy art with no real person in it. A fantasy-costume *portrait of a real, profiled person* stays with Phota
 - Text rendering in images
 - Non-portrait photography
 
