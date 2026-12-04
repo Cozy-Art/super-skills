@@ -20,7 +20,7 @@ mismatched vintage chairs. A long wooden counter with brass espresso machine gle
 in the natural light. Potted plants—fiddle leaf figs and hanging pothos—add organic 
 greenery. A few customers sit at tables working on laptops, their forms slightly out 
 of focus in the background. Shot with 24mm wide-angle lens for spacious feel, capturing 
-depth and layers. 16:9 landscape orientation. The atmosphere is warm, welcoming, and 
+depth and layers. The atmosphere is warm, welcoming, and 
 quietly productive. Morning light quality with soft color temperature around 5000K.
 ```
 
@@ -47,7 +47,7 @@ lines. Wet pavement reflects the lights and the last glow of sunset visible at t
 alley's far end. Small restaurant back doors with glowing interior lights visible. 
 Steam rises from a street grate. The ground shows puddles from recent rain, reflecting 
 the color-rich scene above. Shot with 35mm lens at f/2.8 for balanced focus throughout 
-the depth of the alley. 21:9 ultrawide cinematic ratio. The mood is atmospheric, 
+the depth of the alley. The mood is atmospheric, 
 slightly melancholic, urban poetry. Color palette: deep blues, warm amber, rich blacks.
 ```
 
@@ -73,8 +73,7 @@ The forest floor is covered in a carpet of moss, fallen leaves, and small ferns.
 morning mist hovers at knee height, giving the scene an ethereal quality. The path curves 
 gently to the right and disappears into soft-focus distance. No people visible, creating 
 a sense of peaceful solitude. Shot with 50mm lens at f/4 to maintain focus on the path 
-while allowing gentle bokeh in the distance. 9:16 vertical orientation for mobile story 
-format. The atmosphere is peaceful, rejuvenating, and quietly spiritual. Color palette: 
+while allowing gentle bokeh in the distance. The atmosphere is peaceful, rejuvenating, and quietly spiritual. Color palette: 
 warm golden light, rich greens, soft earth tones.
 ```
 
@@ -101,7 +100,7 @@ some featuring minimal plantings in sleek concrete planters. The warm evening su
 catches the glass, creating brilliant golden reflections while casting long dramatic 
 shadows from the structural elements. The sky behind is a gradient from warm peachy-gold 
 near the horizon to deeper blue above. Shot from street level looking up at a slight 
-angle with 24mm tilt-shift lens for corrected vertical lines. 3:4 portrait orientation. 
+angle with 24mm tilt-shift lens for corrected vertical lines. 
 The aesthetic is luxurious, clean, and architecturally refined. Contemporary real estate 
 photography style.
 ```
@@ -129,7 +128,7 @@ Minimal decor: a small potted snake plant on a simple oak nightstand, a single p
 abstract art in muted earth tones on the wall. The room has high ceilings painted in warm 
 white. The overall palette is neutral—whites, pale woods, soft grays—with perfect balance 
 between warmth and coolness. Shot with 35mm lens from the foot of the bed, slightly elevated 
-perspective. 4:3 aspect ratio. The atmosphere is serene, uncluttered, and promotes rest. 
+perspective. The atmosphere is serene, uncluttered, and promotes rest. 
 Interior design photography style with perfect white balance and even exposure.
 ```
 
@@ -156,7 +155,7 @@ the sky is spectacular: dramatic clouds in layers catching the sunset colors—v
 soft pinks, and purple undertones—fading to darker blue at the top of frame. The sun itself 
 is just touching the horizon, creating a golden path of reflection across the water. A few 
 silhouetted palm fronds frame the top left corner. Shot with 35mm lens at f/8 for sharp 
-detail throughout. 16:9 landscape orientation. The mood is romantic, peaceful, and idyllic. 
+detail throughout. The mood is romantic, peaceful, and idyllic. 
 Color palette: warm sunset oranges and pinks contrasting with cool turquoise water.
 ```
 
@@ -185,7 +184,7 @@ Large storefront windows behind camera position flood the space with natural day
 supplemented by warm accent lighting. Minimal greenery—a single large fiddle leaf fig in 
 a concrete planter. The aesthetic is curated yet approachable: modern industrial softened 
 with natural materials. Shot with 24mm lens to capture the full space, maintaining straight 
-vertical lines. 16:9 landscape orientation. The atmosphere is stylish, welcoming, and 
+vertical lines. The atmosphere is stylish, welcoming, and 
 carefully designed. Commercial interior photography style.
 ```
 
@@ -212,8 +211,7 @@ with architectural lighting—blues, whites, and warm ambers. The city spreads o
 horizon where it meets a deep blue-black night sky. Streets below show car light trails 
 as red and white streaks. A few cranes visible in the skyline suggest ongoing development. 
 The overall lighting is a beautiful contrast of warm and cool tones. Shot with 50mm lens 
-at f/2.8 for shallow depth of field, rooftop furniture sharp while city softly blurred. 
-16:9 landscape orientation. The mood is sophisticated, aspirational, and captures urban 
+at f/2.8 for shallow depth of field, rooftop furniture sharp while city softly blurred. The mood is sophisticated, aspirational, and captures urban 
 night energy. Long exposure aesthetic with rich color and contrast.
 ```
 
@@ -241,7 +239,7 @@ heights. Green plants—large monstera, birds of paradise—soften the industria
 A vintage leather sofa and mid-century coffee table create a lounge area. The far wall 
 features a large pegboard with creative materials and tools. Cable management is visible 
 but organized. The space feels lived-in and creative rather than sterile. Shot with 24mm 
-lens from an elevated position to show the spatial layout. 16:9 landscape orientation. The 
+lens from an elevated position to show the spatial layout. The 
 atmosphere is creative, energetic, and authentically urban. Natural light dominates with 
 warm accent lighting supplementing.
 ```
@@ -269,8 +267,7 @@ pedestrians with umbrellas walk away from camera, slightly blurred suggesting mo
 Parked cars line both sides, their surfaces slick and reflective. The rain is visible as 
 streaks and drops, creating a sense of gentle downpour. Steam rises from a subway grate. 
 The perspective is at street level looking down the length of the street, creating depth. 
-Shot with 50mm lens at f/2.0 for shallow depth and beautiful bokeh in the distant lights. 
-21:9 cinematic aspect ratio. The mood is atmospheric, contemplative, noir-inspired. Color 
+Shot with 50mm lens at f/2.0 for shallow depth and beautiful bokeh in the distant lights. The mood is atmospheric, contemplative, noir-inspired. Color 
 palette: deep blacks, warm amber and gold lights, cool blue tones, vibrant neon accents.
 ```
 
